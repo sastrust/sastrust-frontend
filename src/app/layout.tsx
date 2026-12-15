@@ -2,6 +2,8 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
+import { acumin } from "../fonts/acumin";
+import { wide } from "../fonts/wide";
 import { getSiteDescription, getSiteUrl } from "../SEO/metadata";
 
 const adobeKitId = process.env.NEXT_PUBLIC_ADOBE_KIT_ID;
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="tr">
+    <html lang="tr" className={`${acumin.variable} ${wide.variable}`}>
       <head>
         {adobeKitHref ? (
           <link rel="stylesheet" href={adobeKitHref} />

@@ -91,10 +91,10 @@ export default function Footer({
           <div>
             <Link href={base || "/"} className="footer-brand-link">
               <Image
-                src="/sastrust-beige-footer.png"
+                src="/brand/sastrust-logo.svg"
                 alt={footer.brandTitle}
-                width={874}
-                height={285}
+                width={254}
+                height={83}
                 className="footer-brand-logo"
               />
             </Link>

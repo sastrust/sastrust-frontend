@@ -125,13 +125,13 @@ export const buildPageMetadata = ({
       description: copy.description,
       siteName: BRAND_NAME,
       locale: locale === "tr" ? "tr_TR" : "en_US",
-      images: [{ url: "/sastrust-beige-footer.png", width: 1200, height: 392 }],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sastrust - Behind the Seen" }],
     },
     twitter: {
       card: "summary_large_image",
       title: copy.title,
       description: copy.description,
-      images: ["/sastrust-beige-footer.png"],
+      images: ["/og-image.png"],
     },
   };
 };
@@ -166,7 +166,8 @@ export const buildProductMetadata = ({
   const fullTitle =
     locale === "tr" ? `${title} | Ürün Detayı | Sastrust` : `${title} | Product Details | Sastrust`;
   const description = subtitle || seoCopy[locale].pages.products.description;
-  const image = imageUrl || "/sastrust-beige-footer.png";
+  // Product images are SVG placeholders for now; social networks only show PNG/JPG.
+  const image = imageUrl && !imageUrl.endsWith(".svg") ? imageUrl : "/og-image.png";
 
   return {
     metadataBase: new URL(SITE_URL),

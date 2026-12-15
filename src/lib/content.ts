@@ -45,6 +45,7 @@ const normalizeContent = (raw: unknown) => ({
         imageUrl: asString(pick(slide, "imageUrl")),
         imageAlt: asString(pick(slide, "imageAlt")),
         logoUrl: asString(pick(slide, "logoUrl")),
+        tagline: asArray(pick(slide, "tagline"), (line) => asString(line)),
       })),
     },
     origin: {

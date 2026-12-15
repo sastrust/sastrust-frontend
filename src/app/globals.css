@@ -1,21 +1,5 @@
 /* File: src/app/globals.css */
 
-@font-face {
-  font-family: "Acumin Pro";
-  src: url("/fonts/AcuminPro-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Acumin Pro";
-  src: url("/fonts/AcuminPro-Bold.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Color system */
   --ink: #1c1b19;
@@ -31,16 +15,19 @@
 
   /* Typography */
   --font-headline:
+    var(--font-acumin),
     "Acumin Pro",
     "Helvetica Neue",
     Arial,
     sans-serif;
   --font-subhead:
+    var(--font-acumin),
     "Acumin Pro",
     "Helvetica Neue",
     Arial,
     sans-serif;
   --font-body:
+    var(--font-acumin),
     "Acumin Pro",
     "Helvetica Neue",
     Arial,
@@ -557,6 +544,141 @@ main > .section + .section {
 }
 
 /* Home hero carousel */
+
+/* Hero slide text standard: every slide's title, rule and paragraph use these values (taken from
+   the slide 1 design, 2114px wide frame). Per slide only position, alignment and colour change.
+   Positions are % of the slide; type sizes and gaps scale with the screen width (vw). */
+.hero-slider {
+  --hero-title-size: max(3.1vw, 30px);
+  --hero-title-tracking: -0.055em;
+  --hero-rule-width: max(5.15vw, 56px);
+  --hero-rule-height: max(0.1vw, 1.5px);
+  --hero-rule-gap-above: 2.6vw;
+  --hero-rule-gap-below: 2.9vw;
+  --hero-body-size: max(0.8vw, 14px);
+  --hero-body-leading: 1.58;
+  --hero-body-tracking: -0.02em;
+  --hero-ink: #171717;
+  --hero-rule-color: #6c7f98;
+}
+
+.hero-slider .hero-slide__copy .hero-slide__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--hero-title-size);
+  line-height: 1;
+  letter-spacing: var(--hero-title-tracking);
+  text-transform: lowercase; /* standard: every slide title is all lower case, like "behind the seen." */
+  color: var(--hero-ink);
+  margin: 0;
+}
+
+.hero-slider .hero-slide__copy .hero-slide__rule {
+  width: var(--hero-rule-width);
+  min-width: 0;
+  height: var(--hero-rule-height);
+  margin: var(--hero-rule-gap-above) 0 var(--hero-rule-gap-below);
+  background: var(--hero-rule-color);
+}
+
+.hero-slider .hero-slide__copy .hero-slide__body {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--hero-body-size);
+  line-height: var(--hero-body-leading);
+  letter-spacing: var(--hero-body-tracking);
+  color: var(--hero-ink);
+}
+
+.hero-slider .hero-slide__copy .hero-slide__body p,
+.hero-slide__brand p { max-width: none; }
+
+.hero-slider .hero-slide__copy .hero-slide__body p + p { margin-top: 1.5em; }
+
+/* Colour and alignment variants */
+.hero-slider .hero-slide__copy--light {
+  --hero-ink: #fff;
+  --hero-rule-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+
+.hero-slider .hero-slide__copy--center { text-align: center; }
+.hero-slider .hero-slide__copy--center .hero-slide__rule { margin-left: auto; margin-right: auto; }
+/* Paragraph keeps its line breaks; every line but the last is stretched to the longest line. */
+.hero-slider .hero-slide__copy--justify .hero-slide__body { display: inline-block; width: max-content; max-width: 100%; }
+.hero-slider .hero-slide__copy--justify .hero-slide__body span:not(:last-child) { text-align: justify; text-align-last: justify; }
+
+/* Per-slide positions */
+.hero-slide__copy.hero-slide__copy--new-1 { left: 16.8%; top: 48.5%; bottom: auto; width: 38%; transform: none; }
+.hero-slide__copy.hero-slide__copy--new-2 { left: 7.4%; top: 14%; bottom: auto; width: 46%; transform: none; }
+/* Slide 3: the paragraph sits where the third design puts it; title and rule stack above it. */
+.hero-slide__copy.hero-slide__copy--new-3 { left: 50%; top: auto; bottom: 20.5%; width: 60%; transform: translateX(-50%); }
+.hero-slide__copy.hero-slide__copy--new-4 { left: 8.4%; top: 14.2%; bottom: auto; width: 46%; transform: none; }
+.hero-slide__copy.hero-slide__copy--new-5 { left: 63.1%; top: 39.5%; bottom: auto; width: 32%; transform: none; }
+.hero-slider .hero-slide__copy--new-5 .hero-slide__title { white-space: nowrap; } /* one line, as in the design */
+
+/* Logo badge + tagline */
+.hero-slide__brand {
+  position: absolute;
+  z-index: 3;
+  left: 80.6%;
+  top: 81.5%;
+  pointer-events: none;
+}
+
+.hero-slide__brand.hero-slide__brand--2 { left: 7.4%; top: 79%; } /* same left edge as slide 2 copy */
+.hero-slide__brand.hero-slide__brand--4 { left: 8.4%; top: 82.4%; } /* same left edge as slide 4 copy */
+.hero-slide__brand.hero-slide__brand--5 { left: 81.9%; top: 82%; }
+.hero-slide__brand.hero-slide__brand--5 p,
+.hero-slide__brand.hero-slide__brand--2 p,
+.hero-slide__brand.hero-slide__brand--4 p { color: #fff; }
+.hero-slide__brand.hero-slide__brand--3 { left: 84.3%; top: 81.2%; }
+
+.hero-slide__brand img {
+  display: block;
+  width: max(4.4vw, 64px);
+  height: auto;
+}
+
+.hero-slide__brand p {
+  margin-top: 0.75vw;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: max(1.09vw, 14px);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: #111;
+  white-space: nowrap;
+}
+
+.hero-slide__brand span { display: block; }
+
+@media (max-width: 900px), (orientation: portrait) {
+  .hero-slider {
+    --hero-title-size: max(7vw, 30px);
+    --hero-rule-gap-above: 5vw;
+    --hero-rule-gap-below: 5vw;
+    --hero-body-size: 14px;
+  }
+  .hero-slide__copy.hero-slide__copy--new-1,
+  .hero-slide__copy.hero-slide__copy--new-2,
+  .hero-slide__copy.hero-slide__copy--new-4,
+  .hero-slide__copy.hero-slide__copy--new-5 { left: 8%; top: 10%; bottom: auto; width: 84%; }
+  .hero-slide__copy.hero-slide__copy--new-3 { left: 50%; top: 10%; bottom: auto; width: 84%; }
+  .hero-slider .hero-slide__copy--new-5 .hero-slide__title { white-space: normal; }
+  .hero-slide__copy--new-3 .hero-slide__body span { display: inline; }
+  .hero-slide__copy--new-3 .hero-slide__body span::after { content: " "; }
+  .hero-slide__brand,
+  .hero-slide__brand.hero-slide__brand--2,
+  .hero-slide__brand.hero-slide__brand--3,
+  .hero-slide__brand.hero-slide__brand--4,
+  .hero-slide__brand.hero-slide__brand--5 { left: auto; right: 8%; top: auto; bottom: 10%; }
+  .hero-slide__brand img { width: 56px; }
+  .hero-slide__brand p { margin-top: 8px; font-size: 13px; }
+}
+
 .hero-slider {
   position: relative;
   width: 100%;
@@ -572,7 +694,7 @@ main > .section + .section {
 .hero-slider__track {
   display: flex;
   height: 100%;
-  transition: transform 1500ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 1800ms cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
 }
 
@@ -592,6 +714,16 @@ main > .section + .section {
 .hero-slide:active {
   cursor: grabbing;
 }
+
+.hero-slide--full-image::before {
+  display: none;
+}
+
+.hero-slide__full-image {
+  object-fit: cover;
+  object-position: center;
+}
+
 
 .hero-slide::before {
   content: "";
@@ -1131,31 +1263,184 @@ p {
   margin-bottom: var(--space-6);
 }
 
-.origin-full {
-  background: var(--section-tone-a);
+main > .section.origin-full {
+  background: #fff;
 }
 
+/* "Behind the seen" section text: wide caps, centred (sizes from Ömer's 2114px mock).
+   --font-wide is Archivo at its widest (src/fonts/wide.ts), standing in for Acumin Pro Wide. */
 .origin-full-title {
-  font-family: var(--font-headline);
-  font-size: clamp(18px, 1.7vw, 26px);
-  line-height: 1.04;
-  letter-spacing: 0.08em;
+  font-family: var(--font-wide, var(--font-headline));
+  font-stretch: 112%;
+  font-weight: 500;
+  font-size: max(1.32vw, 18px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--ink);
-  margin: 0 auto clamp(22px, 3vh, 30px);
+  color: #1c1c1c;
+  margin: 0 auto max(11.4vw, 72px);
 }
 
 .origin-full-text {
-  font-family: var(--font-serif);
-  font-size: clamp(13px, 1.1vw, 18px);
-  line-height: 1.45;
+  font-family: var(--font-wide, var(--font-body));
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: max(0.72vw, 11px);
+  line-height: 1.75;
   letter-spacing: 0.02em;
-  max-width: 78ch;
-  color: rgba(28, 27, 25, 0.82);
+  text-transform: uppercase;
+  max-width: none;
+  color: #1c1c1c;
   text-align: center;
   margin: 0 auto;
   white-space: pre-line;
+}
+
+/* "Built to Perform" band: artwork full width, line on the free left side, vertically centred
+   (sizes from Ömer's mock, 2128px wide frame). */
+.built-band {
+  position: relative;
+  /* exactly one screen below the fixed header, so the pincers always fit on screen */
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  background: #ececec;
+  line-height: 0;
+}
+
+.built-band picture,
+.built-band__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* fill the band; the chain runs on past the top and bottom, the pincers stay in view */
+.built-band__image {
+  object-fit: cover;
+  object-position: 80% 50%;
+}
+
+.built-band__title {
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: max(3.07vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #000;
+  white-space: nowrap;
+}
+
+@media (orientation: portrait) {
+  .built-band__title {
+    left: 8%;
+    top: 9%;
+    transform: none;
+    font-size: max(5.2vw, 18px);
+    white-space: normal;
+  }
+  .built-band__title span { display: block; }
+  /* portrait drawings get zoomed to fill the taller band: keep the chain clear of the title and the pincers in view */
+  .built-band__image { object-position: 40% 50%; }
+}
+
+/* TRUST band: full-width artwork, height follows the chosen drawing's proportions. */
+.trust-band {
+  background: #141414;
+  line-height: 0;
+}
+
+.trust-band picture,
+.trust-band__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.collection-band {
+  position: relative;
+  background: #0e0e0e; /* the artwork's own black */
+  line-height: 0;
+}
+
+.collection-band picture,
+.collection-band__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.collection-band__copy {
+  position: absolute;
+  left: 72%;
+  top: 27%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: normal;
+  color: #fff;
+}
+
+.collection-band__copy img {
+  display: block;
+  width: max(4.8vw, 64px);
+  height: auto;
+}
+
+.collection-band__title {
+  margin: max(3.2vw, 24px) 0 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: max(2.2vw, 22px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.collection-band__btn {
+  margin-top: max(10.5vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: max(18.1vw, 220px);
+  padding: max(0.55vw, 10px) max(1.5vw, 20px);
+  background: #fff;
+  color: #000;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: max(1.3vw, 15px);
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: max(0.4vw, 6px);
+  transition: opacity 0.2s ease;
+}
+
+.collection-band__btn:hover { opacity: 0.85; }
+
+@media (orientation: portrait) {
+  /* Portrait: the artwork has little empty black at the top, so the copy sits in its own
+     black block above the picture instead of over the collars. */
+  .collection-band { display: flex; flex-direction: column; }
+  .collection-band__copy {
+    position: static;
+    order: -1;
+    transform: none;
+    padding: 12vw 8% 2vw;
+  }
+  .collection-band__title {
+    margin-top: 5vw;
+    font-size: max(6.4vw, 22px);
+    white-space: normal;
+  }
+  .collection-band__btn { margin-top: 6vw; }
 }
 
 .values-three {
@@ -2675,5 +2960,53 @@ body:has(.cookie-consent) .back-to-top {
 
   body:has(.cookie-consent) .back-to-top {
     bottom: 182px;
+  }
+}
+
+/* Hero slider: art direction
+   Each slide ships one drawing per screen shape (public/components/hero/slides/<slide>/).
+   HeroSection picks the file with <picture>; these rules give the slider box the same
+   proportions, so the drawing fills it with little or no cropping. Keep the media
+   queries in step with VARIANTS in HeroSection.tsx. */
+.hero-slide__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero-slide__picture .hero-slide__full-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .hero-slider {
+    height: calc(100svh - var(--header-height));
+    min-height: 320px;
+  }
+}
+
+@media (orientation: portrait) {
+  .hero-slider {
+    height: auto;
+    min-height: 0;
+    max-height: calc(100svh - var(--header-height));
+    aspect-ratio: 1120 / 1536;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  .hero-slider {
+    aspect-ratio: 860 / 1040;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 400px) {
+  .hero-slider {
+    aspect-ratio: 750 / 1000;
   }
 }

@@ -25,7 +25,7 @@ export const buildOrganizationJsonLd = () => ({
   "@type": "Organization",
   name: BRAND_NAME,
   url: SITE_URL,
-  logo: absoluteUrl("/sastrust-beige-footer.png"),
+  logo: absoluteUrl("/brand/sastrust-logo-512.png"),
 });
 
 export const buildWebSiteJsonLd = (locale: Locale) => ({

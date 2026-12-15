@@ -7,7 +7,8 @@ export default function ValuesThreeSection({
   title?: string;
   items: { title: string; subtitle?: string; body: string; accent?: string }[];
 }) {
-  const accentColors = ["#f04b20", "#5a8f34", "#1ea0dc", "#b52a2a"];
+  // Flags were one colour per column; now all black (2026-12-15).
+  const flagColor = "#111";
 
   return (
     <section className="section values-three">
@@ -23,7 +24,7 @@ export default function ValuesThreeSection({
             <div className="values-three-card" key={`${item.title}-${index}`}>
               <span
                 className="values-three-flag"
-                style={{ backgroundColor: accentColors[index] ?? accentColors[0] }}
+                style={{ backgroundColor: flagColor }}
                 aria-hidden="true"
               />
               <div className="values-three-copy">

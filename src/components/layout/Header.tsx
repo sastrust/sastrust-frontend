@@ -120,10 +120,10 @@ export default async function Header({
       <div className="header-logo-band">
         <Link href={base || "/"} className="brand-mark" aria-label="Sastrust">
           <Image
-            src="/sastrust-beige-header.png"
+            src="/brand/sastrust-wordmark.svg"
             alt="Sastrust"
-            width={874}
-            height={179}
+            width={254}
+            height={53}
             priority
             className="brand-logo-image"
           />

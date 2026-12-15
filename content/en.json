@@ -16,8 +16,7 @@
       "slides": [
         {
           "titleLines": [
-            "Original Sastrust",
-            "Interlining & Top Fuse"
+            "behind the seen."
           ],
           "bodyLines": [
             "At SASTRUST, we focus on what's behind excellence",
@@ -30,24 +29,33 @@
           ],
           "imageUrl": "/components/hero/sastrust-slider-1-transparent.png",
           "imageAlt": "Flowing white Sastrust interlining fabric",
-          "logoUrl": "/components/hero/sastrust-logo-1.svg"
+          "logoUrl": "/components/hero/sastrust-logo-1.svg",
+          "tagline": [
+            "Original Sastrust",
+            "Interlining & Top Fuse"
+          ]
         },
         {
           "variant": "details",
-          "eyebrow": "Details define the object.",
+          "eyebrow": "details define the object.",
           "titleLines": [],
           "bodyLines": [
-            "Exceptional garments are shaped by the details beneath the surface",
-            "Our top fuses provide the structure, comfort, and refinement that professionals recognize in every finished piece."
+            "Exceptional garments are shaped by the details beneath the surface.",
+            "Our top fuses provide the structure, comfort, and refinement that",
+            "professionals recognize in every finished piece."
           ],
           "imageUrl": "/components/hero/slider2-real.png",
           "imageAlt": "Shirt collar, cuff and tailoring tools on a felt-textured surface",
-          "logoUrl": ""
+          "logoUrl": "",
+          "tagline": [
+            "Original Sastrust",
+            "Interlining & Top Fuse"
+          ]
         },
         {
           "variant": "technology",
           "titleLines": [
-            "Interfacing quality with technology"
+            "interfacing quality with technology"
           ],
           "bodyLines": [
             "We combine advanced materials with precision engineering to deliver reliable,",
@@ -56,12 +64,16 @@
           ],
           "imageUrl": "/components/hero/sastrust-slider-3-shirt.png",
           "imageAlt": "White shirt silhouette on a soft gradient field",
-          "logoUrl": ""
+          "logoUrl": "",
+          "tagline": [
+            "Original Sastrust",
+            "Interlining & Top Fuse"
+          ]
         },
         {
           "variant": "perfection",
           "titleLines": [
-            "Feel the Dedication to Perfection"
+            "feel the dedication to perfection"
           ],
           "bodyLines": [
             "Perfection is achieved through expertise,",
@@ -71,7 +83,30 @@
           ],
           "imageUrl": "/components/hero/sastrust-slider-4-dedication.png",
           "imageAlt": "Cropped seated figure in white shirt on the right side",
-          "logoUrl": ""
+          "logoUrl": "",
+          "tagline": [
+            "Original Sastrust",
+            "Interlining & Top Fuse"
+          ]
+        },
+        {
+          "variant": "excellence",
+          "titleLines": [
+            "engineered for excellence"
+          ],
+          "bodyLines": [
+            "Designed for performance and built for reliability, our",
+            "interlinings meet the evolving demands of the apparel",
+            "industry. Precision-engineered solutions help create",
+            "garments that stand the test of time."
+          ],
+          "imageUrl": "/components/hero/slides/05-ofis-yaka-duvari/masaustu.webp",
+          "imageAlt": "Sastrust collar wall",
+          "logoUrl": "",
+          "tagline": [
+            "Original Sastrust",
+            "Interlining & Top Fuse"
+          ]
         }
       ]
     },

@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import HeroSection from "../../components/sections/HeroSection";
 import OriginSection from "../../components/sections/OriginSection";
 import ValuesThreeSection from "../../components/sections/ValuesThreeSection";
-import StatementSection from "../../components/sections/StatementSection";
-import ProductTeaserSection from "../../components/sections/ProductTeaserSection";
+import TrustSection from "../../components/sections/TrustSection";
+import BuiltSection from "../../components/sections/BuiltSection";
+import CollectionSection from "../../components/sections/CollectionSection";
 import { getContent } from "../../lib/content";
 import { buildPageMetadata } from "../../SEO/metadata";
 
@@ -26,10 +27,10 @@ export default async function HomePage() {
       <OriginSection {...components.origin} />
       {/* Component: ValuesThreeSection - /Users/omerozen/Documents/New project/atalay/src/components/sections/ValuesThreeSection.tsx */}
       <ValuesThreeSection {...components.valuesThree} />
-      {/* Component: StatementSection - /Users/omerozen/Documents/New project/atalay/src/components/sections/StatementSection.tsx */}
-      <StatementSection {...components.statement} />
-      {/* Component: ProductTeaserSection - /Users/omerozen/Documents/New project/atalay/src/components/sections/ProductTeaserSection.tsx */}
-      <ProductTeaserSection locale="tr" {...components.productTeaser} />
+      <TrustSection />
+      <BuiltSection />
+      {/* Component: CollectionSection - src/components/sections/CollectionSection.tsx */}
+      <CollectionSection locale="tr" />
     </>
   );
 }
