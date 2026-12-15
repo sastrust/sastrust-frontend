@@ -1361,10 +1361,8 @@ main > .section.origin-full {
 
 @media (orientation: portrait) {
   .built-band__title {
-    left: 8%;
-    top: 9%;
-    transform: none;
-    font-size: max(5.2vw, 18px);
+    left: 8%; /* vertically centred, as on desktop */
+    font-size: clamp(18px, 5.2vw, 32px); /* capped so it stays clear of the pincers on tablets */
     white-space: normal;
   }
   .built-band__title span { display: block; }
@@ -1448,22 +1446,35 @@ main > .section.origin-full {
 
 .collection-band__btn:hover { opacity: 0.85; }
 
+.collection-band__btn-short { display: none; }
+
 @media (orientation: portrait) {
-  /* Portrait: the artwork has little empty black at the top, so the copy sits in its own
-     black block above the picture instead of over the collars. */
-  .collection-band { display: flex; flex-direction: column; }
+  /* Portrait: the landscape drawing (collars on the left half) at its natural size, so the
+     collars stay small, with the copy vertically centred on the free right side. */
   .collection-band__copy {
-    position: static;
-    order: -1;
-    transform: none;
-    padding: 12vw 8% 2vw;
+    left: 76%;
+    top: 50%;
+    width: 42%;
+    transform: translate(-50%, -50%);
   }
+  .collection-band__copy img { width: clamp(36px, 9vw, 72px); }
   .collection-band__title {
-    margin-top: 5vw;
-    font-size: max(6.4vw, 22px);
+    margin-top: clamp(10px, 3vw, 24px);
+    font-size: clamp(15px, 4.4vw, 32px);
     white-space: normal;
   }
-  .collection-band__btn { margin-top: 6vw; }
+  .collection-band__btn {
+    margin-top: clamp(12px, 4vw, 32px);
+    min-width: 0;
+    padding: clamp(6px, 1.6vw, 12px) clamp(14px, 4vw, 28px);
+    font-size: clamp(13px, 3.4vw, 18px);
+  }
+}
+
+/* Phones: the short button label, so it never breaks onto two lines. */
+@media (orientation: portrait) and (max-width: 767px) {
+  .collection-band__btn-long { display: none; }
+  .collection-band__btn-short { display: inline; }
 }
 
 .values-three {

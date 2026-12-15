@@ -12,14 +12,26 @@ const VARIANTS = [
 ] as const;
 const DESKTOP = { file: "masaustu", width: 2560, height: 1280 } as const;
 
-export default function ArtPicture({ folder, alt, className }: { folder: string; alt: string; className?: string }) {
+// landscapeOnly: skip the portrait drawings, so portrait screens get the landscape one
+// (ek-olcu) at its natural proportions.
+export default function ArtPicture({
+  folder,
+  alt,
+  className,
+  landscapeOnly = false,
+}: {
+  folder: string;
+  alt: string;
+  className?: string;
+  landscapeOnly?: boolean;
+}) {
   const common = { alt, sizes: "100vw", quality: 85 };
   const src = (file: string) => `/components/${folder}/${file}.webp`;
   const { props: img } = getImageProps({ ...common, src: src(DESKTOP.file), width: DESKTOP.width, height: DESKTOP.height });
 
   return (
     <picture>
-      {VARIANTS.map((v) => (
+      {VARIANTS.filter((v) => !landscapeOnly || !v.media.includes("portrait")).map((v) => (
         <source
           key={v.file}
           media={v.media}
