@@ -655,6 +655,21 @@ main > .section + .section {
 
 .hero-slide__brand span { display: block; }
 
+/* The designer's line breaks only hold where the copy is wide enough for them (landscape,
+   1200px and up). Narrower screens let the paragraph flow naturally, left aligned. */
+.hero-slider .hero-slide__copy .hero-slide__title { text-wrap: balance; }
+/* Full stop that only shows once the first line no longer ends on a line break. */
+.hero-slider .hero-slide__copy .hero-slide__body .hero-slide__stop { display: none; }
+@media (max-width: 1199px), (orientation: portrait) {
+  .hero-slider .hero-slide__copy .hero-slide__body { text-wrap: pretty; }
+  .hero-slider .hero-slide__copy .hero-slide__body span { display: inline; }
+  .hero-slider .hero-slide__copy .hero-slide__body span:not(:last-child)::after { content: " "; }
+  .hero-slider .hero-slide__copy .hero-slide__body br { display: none; }
+  .hero-slider .hero-slide__copy .hero-slide__body .hero-slide__stop { display: inline; }
+  .hero-slider .hero-slide__copy--justify .hero-slide__body { display: block; width: auto; }
+  .hero-slider .hero-slide__copy--justify .hero-slide__body span:not(:last-child) { text-align: inherit; text-align-last: auto; }
+}
+
 @media (max-width: 900px), (orientation: portrait) {
   .hero-slider {
     --hero-title-size: max(7vw, 30px);
@@ -668,13 +683,12 @@ main > .section + .section {
   .hero-slide__copy.hero-slide__copy--new-5 { left: 8%; top: 10%; bottom: auto; width: 84%; }
   .hero-slide__copy.hero-slide__copy--new-3 { left: 50%; top: 10%; bottom: auto; width: 84%; }
   .hero-slider .hero-slide__copy--new-5 .hero-slide__title { white-space: normal; }
-  .hero-slide__copy--new-3 .hero-slide__body span { display: inline; }
-  .hero-slide__copy--new-3 .hero-slide__body span::after { content: " "; }
+  /* Mobile/tablet: logo and tagline sit on the copy's left edge on every slide. */
   .hero-slide__brand,
   .hero-slide__brand.hero-slide__brand--2,
   .hero-slide__brand.hero-slide__brand--3,
   .hero-slide__brand.hero-slide__brand--4,
-  .hero-slide__brand.hero-slide__brand--5 { left: auto; right: 8%; top: auto; bottom: 10%; }
+  .hero-slide__brand.hero-slide__brand--5 { left: 8%; right: auto; top: auto; bottom: 10%; }
   .hero-slide__brand img { width: 56px; }
   .hero-slide__brand p { margin-top: 8px; font-size: 13px; }
 }
@@ -1097,6 +1111,10 @@ p {
   color: rgba(28, 27, 25, 0.78);
 }
 
+/* Site-wide line breaking: no one-word last lines in paragraphs, balanced headings. */
+p, li { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
 .divider {
   border-top: 1px solid var(--line);
 }
@@ -1295,6 +1313,11 @@ main > .section.origin-full {
   text-align: center;
   margin: 0 auto;
   white-space: pre-line;
+}
+
+/* Phones: the designed one-sentence-per-line breaks no longer fit, so the text flows. */
+@media (max-width: 767px) {
+  .origin-full-text { white-space: normal; text-wrap: balance; }
 }
 
 /* "Built to Perform" band: artwork full width, line on the free left side, vertically centred

@@ -154,7 +154,7 @@ export default function HeroSection({ slides }: { slides: { imageUrl: string; im
                   {index === 0 && slide.bodyLines.length > 2 ? (
                     // Slide 1 follows the design: an opening line, one running paragraph, then a closing line.
                     <div className="hero-slide__body">
-                      <p>{slide.bodyLines[0]}<br />{slide.bodyLines.slice(1, -1).map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)).join(" ")}</p>
+                      <p>{slide.bodyLines[0]}{/[.!?]$/.test(slide.bodyLines[0]) ? null : <span className="hero-slide__stop">.</span>}<br />{" "}{slide.bodyLines.slice(1, -1).map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)).join(" ")}</p>
                       <p>{slide.bodyLines[slide.bodyLines.length - 1]}</p>
                     </div>
                   ) : (
