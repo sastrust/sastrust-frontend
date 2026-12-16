@@ -138,7 +138,7 @@ export default function HeroSection({ slides }: { slides: { imageUrl: string; im
           const slide = slides[index];
           const TitleTag = index === 0 && !isCopy ? "h1" : isCopy ? "div" : "h2";
           return (
-            <article className="hero-slide hero-slide--full-image" key={`${slot}-${image.folder}`} aria-hidden={isCopy || index !== activeIndex}
+            <article className={`hero-slide hero-slide--full-image hero-slide--s${index + 1}`} key={`${slot}-${image.folder}`} aria-hidden={isCopy || index !== activeIndex}
               onClick={click} onPointerDown={(event) => { start.current = event.clientX; distance.current = 0; }}
               onPointerUp={pointerUp} onPointerLeave={pointerUp}>
               <SlidePicture folder={image.folder} alt={isCopy ? "" : image.alt} first={slot === 1} />

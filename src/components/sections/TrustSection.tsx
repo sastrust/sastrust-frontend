@@ -7,8 +7,10 @@ const ALT = `TRUST: ${WORDS.join(", ")}. TRUST US. Sastrust, behind the seen, in
 
 export default function TrustSection() {
   return (
-    <section className="trust-band" aria-label="Trust">
-      <ArtPicture folder="trust" alt={ALT} className="trust-band__image" />
+    <section className="trust-band art-band" aria-label="Trust">
+      <div className="art-band__stage">
+        <ArtPicture folder="trust" alt={ALT} className="trust-band__image" />
+      </div>
     </section>
   );
 }
