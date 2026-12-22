@@ -17,6 +17,8 @@ export default async function Header({
     home: string;
     about: string;
     products: string;
+    customerService: string;
+    technicalSupport: string;
     contact: string;
     searchPlaceholder: string;
     searchButton: string;
@@ -83,6 +85,18 @@ export default async function Header({
       label: nav.products,
       href: base ? `${base}/products` : "/products",
       keywords: locale === "tr" ? "ürünler tela katalog" : "products interlining catalog",
+    },
+    {
+      id: "page-customer-service",
+      label: nav.customerService,
+      href: base ? `${base}/customer-service` : "/customer-service",
+      keywords: locale === "tr" ? "müşteri hizmetleri destek" : "customer service support",
+    },
+    {
+      id: "page-technical-support",
+      label: nav.technicalSupport,
+      href: base ? `${base}/technical-support` : "/technical-support",
+      keywords: locale === "tr" ? "teknik destek danışmanlık" : "technical support guidance",
     },
     {
       id: "page-contact",

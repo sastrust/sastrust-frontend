@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DEFAULT_LOCALE } from "../../lib/i18n";
+import { navItems, type NavLabels } from "../../lib/navigation";
 
 function InstagramIcon() {
   return (
@@ -45,12 +46,7 @@ export default function Footer({
   footer,
 }: {
   locale: string;
-  nav: {
-    home: string;
-    about: string;
-    products: string;
-    contact: string;
-  };
+  nav: NavLabels;
   footer: {
     brandTitle: string;
     brandBody: string;
@@ -103,18 +99,11 @@ export default function Footer({
           <div>
             <div className="footer-title">{footer.pagesTitle}</div>
             <ul className="footer-list">
-              <li>
-                <Link href={`${base}/`}>{nav.home}</Link>
-              </li>
-              <li>
-                <Link href={`${base}/about`}>{nav.about}</Link>
-              </li>
-              <li>
-                <Link href={`${base}/products`}>{nav.products}</Link>
-              </li>
-              <li>
-                <Link href={`${base}/contact`}>{nav.contact}</Link>
-              </li>
+              {navItems(locale, nav).map((item) => (
+                <li key={item.key}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>

@@ -23,6 +23,8 @@ const normalizeContent = (raw: unknown) => ({
     home: asString(pick(raw, "navigation", "home")),
     about: asString(pick(raw, "navigation", "about")),
     products: asString(pick(raw, "navigation", "products")),
+    customerService: asString(pick(raw, "navigation", "customerService")),
+    technicalSupport: asString(pick(raw, "navigation", "technicalSupport")),
     contact: asString(pick(raw, "navigation", "contact")),
     searchPlaceholder: asString(pick(raw, "navigation", "searchPlaceholder")),
     searchButton: asString(pick(raw, "navigation", "searchButton")),
@@ -175,6 +177,11 @@ const normalizeContent = (raw: unknown) => ({
       body: asString(pick(raw, "components", "cookieConsent", "body")),
       acceptText: asString(pick(raw, "components", "cookieConsent", "acceptText")),
       declineText: asString(pick(raw, "components", "cookieConsent", "declineText")),
+    },
+    comingSoon: {
+      eyebrow: asString(pick(raw, "components", "comingSoon", "eyebrow")),
+      body: asString(pick(raw, "components", "comingSoon", "body")),
+      cta: asString(pick(raw, "components", "comingSoon", "cta")),
     },
     backToTop: {
       ariaLabel: asString(pick(raw, "components", "backToTop", "ariaLabel")),

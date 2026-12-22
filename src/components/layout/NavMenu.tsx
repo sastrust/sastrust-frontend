@@ -1,10 +1,10 @@
 // File: src/components/layout/NavMenu.tsx
-// Navigation: Home, About, Products, Contact
+// Navigation: Home, About Us, Products, Customer Service, Technical Support, Contact (src/lib/navigation.ts)
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
-import { DEFAULT_LOCALE } from "../../lib/i18n";
+import { navItems, type NavLabels } from "../../lib/navigation";
 import type { SearchItem } from "../../lib/search";
 import SearchBar from "./SearchBar";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -37,27 +37,20 @@ export default function NavMenu({
   searchNoResultsText: string;
   languageSelectorAriaLabel: string;
   productSlugMap: ProductSlugMap;
-  labels: { home: string; about: string; products: string; contact: string };
+  labels: NavLabels;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const base = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+  const items = navItems(locale, labels);
 
   return (
     <div className="nav-shell">
       <nav aria-label={ariaLabel} className="nav nav-desktop">
         <ul className="nav-list">
-          <li>
-            <Link href={base || "/"}>{labels.home}</Link>
-          </li>
-          <li>
-            <Link href={base ? `${base}/about` : "/about"}>{labels.about}</Link>
-          </li>
-          <li>
-            <Link href={base ? `${base}/products` : "/products"}>{labels.products}</Link>
-          </li>
-          <li>
-            <Link href={base ? `${base}/contact` : "/contact"}>{labels.contact}</Link>
-          </li>
+          {items.map((item) => (
+            <li key={item.key}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -90,32 +83,13 @@ export default function NavMenu({
             />
           </div>
           <ul className="nav-mobile-list">
-            <li>
-              <Link href={base || "/"} onClick={() => setIsOpen(false)}>
-                {labels.home}
-              </Link>
-            </li>
-            <li>
-              <Link href={base ? `${base}/about` : "/about"} onClick={() => setIsOpen(false)}>
-                {labels.about}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={base ? `${base}/products` : "/products"}
-                onClick={() => setIsOpen(false)}
-              >
-                {labels.products}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={base ? `${base}/contact` : "/contact"}
-                onClick={() => setIsOpen(false)}
-              >
-                {labels.contact}
-              </Link>
-            </li>
+            {items.map((item) => (
+              <li key={item.key}>
+                <Link href={item.href} onClick={() => setIsOpen(false)}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       ) : null}

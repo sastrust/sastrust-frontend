@@ -3,6 +3,8 @@
     "home": "Ana Sayfa",
     "about": "Hakkımızda",
     "products": "Ürünler",
+    "customerService": "Müşteri Hizmetleri",
+    "technicalSupport": "Teknik Destek",
     "contact": "İletişim",
     "searchPlaceholder": "Ara",
     "searchButton": "Ara",
@@ -370,6 +372,11 @@
       "mapLabel": "Google Maps'te Aç",
       "mapUrl": "https://maps.app.goo.gl/V5cECyBBsCTskNJu6",
       "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13997.025206243445!2d28.85840861650757!3d41.06979023353103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caa554116ae5d5%3A0x123dfa1855563f96!2sGiyimkent!5e0!3m2!1sen!2str!4v1771186026525!5m2!1sen!2str"
+    },
+    "comingSoon": {
+      "eyebrow": "Yakında",
+      "body": "Bu sayfa hazırlanıyor. O zamana kadar sorularınız için bize iletişim sayfasından ulaşabilirsiniz.",
+      "cta": "İletişime geçin"
     }
   }
 }
