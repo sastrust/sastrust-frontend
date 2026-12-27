@@ -165,7 +165,7 @@ export default function HeroSection({ slides }: { slides: { imageUrl: string; im
               {slide?.tagline?.length ? (
                 <div className={`hero-slide__brand hero-slide__brand--${index + 1}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- small inline SVG logo */}
-                  <img src={COPY_STYLE[index]?.includes("light") ? "/brand/sastrust-badge-white.svg" : "/brand/sastrust-badge.svg"} alt="" width={253} height={145} draggable={false} />
+                  <img src={COPY_STYLE[index]?.includes("light") ? "/brand/sastrust-badge-blank-white.svg" : "/brand/sastrust-badge-blank.svg"} alt="Sastrust" width={253} height={123} draggable={false} />
                   <p>{slide.tagline.map((line) => <span key={line}>{line}</span>)}</p>
                 </div>
               ) : null}

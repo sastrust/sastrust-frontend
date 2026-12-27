@@ -557,10 +557,11 @@ main > .section + .section {
 .hero-slider {
   container-type: size;
   --u: min(1cqw, 2.4cqh);
-  --brand-img-w: max(calc(4.4 * var(--u)), clamp(40px, 11cqh, 64px));
-  --brand-font: max(calc(1.09 * var(--u)), var(--hero-floor));
+  /* badge: blank, 19% narrower and 30% shorter; tagline -13% with tighter lines (Ömer 2026-12-27) */
+  --brand-img-w: max(calc(3.56 * var(--u)), clamp(32px, 8.9cqh, 52px)); /* was 4.4u, clamp(40px, 11cqh, 64px) */
+  --brand-font: max(calc(0.95 * var(--u)), calc(var(--hero-floor) * 0.87)); /* was max(1.09u, floor) */
   /* logo + tagline height, so the copy above it can keep clear */
-  --brand-h: calc(var(--brand-img-w) * 0.573 + 0.75 * var(--u) + 2.4 * var(--brand-font) + 16px);
+  --brand-h: calc(var(--brand-img-w) * 0.485 + 0.53 * var(--u) + 2.25 * var(--brand-font) + 16px);
   /* readable floor that still shrinks on very short slides */
   --hero-floor: clamp(11px, 3.2cqh, 14px);
   --hero-title-size: max(calc(3.1 * var(--u)), clamp(22px, 6.4cqh, 30px));
@@ -691,11 +692,11 @@ main > .section + .section {
 }
 
 .hero-slide__brand p {
-  margin-top: calc(0.75 * var(--u));
+  margin-top: calc(0.53 * var(--u)); /* was 0.75u */
   font-family: var(--font-body);
   font-weight: 700;
   font-size: var(--brand-font);
-  line-height: 1.2;
+  line-height: 1.125; /* was 1.2 */
   letter-spacing: -0.005em;
   color: #111;
   white-space: nowrap;
@@ -740,8 +741,8 @@ main > .section + .section {
   .hero-slide__brand.hero-slide__brand--3,
   .hero-slide__brand.hero-slide__brand--4,
   .hero-slide__brand.hero-slide__brand--5 { left: 8%; right: auto; top: auto; bottom: 10%; }
-  .hero-slide__brand img { width: 56px; }
-  .hero-slide__brand p { margin-top: 8px; font-size: 13px; }
+  .hero-slide__brand img { width: 45px; } /* was 56px */
+  .hero-slide__brand p { margin-top: 6px; font-size: 12px; } /* was 8px / 13px; 12px keeps it readable */
 }
 
 .hero-slider {
