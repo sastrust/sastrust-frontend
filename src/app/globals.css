@@ -2377,13 +2377,10 @@ footer {
 }
 
 .footer-brand-logo {
-  width: 170px;
+  /* badge 148px wide, from Ömer's mock (2026-12-27; was the 170px wordmark) */
+  width: 148px;
   max-width: 100%;
   height: auto;
-}
-
-.footer-text {
-  color: rgba(28, 27, 25, 0.7);
 }
 
 .footer-list {
@@ -2399,77 +2396,6 @@ footer {
 
 .footer-list a:hover {
   text-decoration: underline;
-}
-
-.footer-social {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: var(--space-4);
-}
-
-.footer-social-link {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(28, 27, 25, 0.2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #6d655d;
-  background: rgba(255, 255, 255, 0.65);
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.footer-social-icon {
-  width: 20px;
-  height: 20px;
-}
-
-.footer-social-link:hover {
-  color: #4f4943;
-  background: #fff;
-  border-color: rgba(28, 27, 25, 0.34);
-  transform: translateY(-1px);
-}
-
-.footer-credit {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: none;
-  line-height: 1;
-  color: rgba(28, 27, 25, 0.72);
-  text-align: center;
-}
-
-.footer-credit > span {
-  display: inline-flex;
-  align-items: center;
-  height: 16px;
-}
-
-.footer-credit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: inherit;
-}
-
-.footer-credit-logo {
-  width: 96px;
-  height: auto;
-}
-
-.footer-credit-link:hover {
-  opacity: 0.85;
 }
 
 /* Cookie consent popup */
@@ -2713,25 +2639,12 @@ body:has(.cookie-consent) .back-to-top {
     text-align: center;
   }
 
-  .footer-credit {
-    justify-content: center;
-  }
-
   .footer-brand-link {
     justify-content: center;
   }
 
-  .footer-text {
-    margin-inline: auto;
-    max-width: 42ch;
-  }
-
   .footer-list {
     justify-items: center;
-  }
-
-  .footer-social {
-    justify-content: center;
   }
 
   .cookie-consent {

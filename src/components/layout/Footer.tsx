@@ -4,42 +4,6 @@ import Link from "next/link";
 import { DEFAULT_LOCALE } from "../../lib/i18n";
 import { navItems, type NavLabels } from "../../lib/navigation";
 
-function InstagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="footer-social-icon"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="footer-social-icon"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
-
 export default function Footer({
   locale,
   nav,
@@ -49,52 +13,29 @@ export default function Footer({
   nav: NavLabels;
   footer: {
     brandTitle: string;
-    brandBody: string;
     pagesTitle: string;
     contactTitle: string;
     email: string;
     phone: string;
-    instagramUrl: string;
-    instagramAriaLabel: string;
-    facebookUrl: string;
-    facebookAriaLabel: string;
-    designedByPrefix: string;
-    designedByName: string;
-    designedByUrl: string;
-    designedByAriaLabel: string;
   };
 }) {
   const base = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
-  const socialLinks = [
-    {
-      key: "instagram",
-      href: footer.instagramUrl,
-      ariaLabel: footer.instagramAriaLabel,
-      icon: <InstagramIcon />,
-    },
-    {
-      key: "facebook",
-      href: footer.facebookUrl,
-      ariaLabel: footer.facebookAriaLabel,
-      icon: <FacebookIcon />,
-    },
-  ].filter((item) => item.href);
 
   return (
     <footer>
       <div className="container">
         <div className="footer-grid">
           <div>
+            {/* Badge with "BEHIND THE SEEN" under it, as in Ömer's mock (2026-12-27) */}
             <Link href={base || "/"} className="footer-brand-link">
               <Image
-                src="/brand/sastrust-logo.svg"
+                src="/brand/sastrust-badge-tagline.svg"
                 alt={footer.brandTitle}
-                width={254}
-                height={83}
+                width={253}
+                height={183}
                 className="footer-brand-logo"
               />
             </Link>
-            <p className="footer-text">{footer.brandBody}</p>
           </div>
           <div>
             <div className="footer-title">{footer.pagesTitle}</div>
@@ -109,44 +50,13 @@ export default function Footer({
           <div>
             <div className="footer-title">{footer.contactTitle}</div>
             <ul className="footer-list">
-              <li>{footer.email}</li>
-              <li>{footer.phone}</li>
+              <li>
+                <a href={`mailto:${footer.email}`}>{footer.email}</a>
+              </li>
+              {/* phone number goes here once Ömer sends it */}
+              {footer.phone ? <li>{footer.phone}</li> : null}
             </ul>
-            {socialLinks.length > 0 ? (
-              <div className="footer-social" aria-label={footer.contactTitle}>
-                {socialLinks.map((item) => (
-                  <a
-                    key={item.key}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-link"
-                    aria-label={item.ariaLabel}
-                  >
-                    {item.icon}
-                  </a>
-                ))}
-              </div>
-            ) : null}
           </div>
-        </div>
-        <div className="footer-credit">
-          <span>{footer.designedByPrefix}</span>
-          <a
-            href={footer.designedByUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-credit-link"
-            aria-label={footer.designedByAriaLabel}
-          >
-            <Image
-              src="/coreborn-logo.webp"
-              alt={footer.designedByName}
-              width={512}
-              height={88}
-              className="footer-credit-logo"
-            />
-          </a>
         </div>
       </div>
     </footer>

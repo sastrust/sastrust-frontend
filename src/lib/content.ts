@@ -154,25 +154,10 @@ const normalizeContent = (raw: unknown) => ({
     },
     footer: {
       brandTitle: asString(pick(raw, "components", "footer", "brandTitle")),
-      brandBody: asString(pick(raw, "components", "footer", "brandBody")),
       pagesTitle: asString(pick(raw, "components", "footer", "pagesTitle")),
       contactTitle: asString(pick(raw, "components", "footer", "contactTitle")),
       email: asString(pick(raw, "components", "footer", "email")),
       phone: asString(pick(raw, "components", "footer", "phone")),
-      instagramUrl: asString(pick(raw, "components", "footer", "instagramUrl")),
-      instagramAriaLabel: asString(
-        pick(raw, "components", "footer", "instagramAriaLabel")
-      ),
-      facebookUrl: asString(pick(raw, "components", "footer", "facebookUrl")),
-      facebookAriaLabel: asString(
-        pick(raw, "components", "footer", "facebookAriaLabel")
-      ),
-      designedByPrefix: asString(pick(raw, "components", "footer", "designedByPrefix")),
-      designedByName: asString(pick(raw, "components", "footer", "designedByName")),
-      designedByUrl: asString(pick(raw, "components", "footer", "designedByUrl")),
-      designedByAriaLabel: asString(
-        pick(raw, "components", "footer", "designedByAriaLabel")
-      ),
     },
     cookieConsent: {
       ariaLabel: asString(pick(raw, "components", "cookieConsent", "ariaLabel")),
