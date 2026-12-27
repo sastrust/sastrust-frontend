@@ -659,13 +659,14 @@ main > .section + .section {
 .hero-slider .hero-slide__copy--new-3::before { flex: 1 1 0; }
 .hero-slider .hero-slide__copy--new-3::after { content: ""; flex: 0 1 calc(20.5cqh - 4cqh); min-height: max(5cqh, 44px); }
 .hero-slide__copy.hero-slide__copy--new-4 { left: 8.4%; width: 46%; --copy-top: 14.2cqh; --copy-reserve: calc(5.8cqh + var(--brand-h)); }
-.hero-slide__copy.hero-slide__copy--new-5 { left: 63.1%; width: 32%; --copy-top: 39.5cqh; --copy-reserve: calc(6.2cqh + var(--brand-h)); }
+.hero-slide__copy.hero-slide__copy--new-5 { left: 8.4%; width: 27%; --copy-top: 14.2cqh; --copy-reserve: calc(6.2cqh + var(--brand-h)); } /* same place as slide 4: the right side is too busy to read (Ömer 2026-12-27; was left 63.1%, top 39.5cqh) */
 /* Narrow landscape screens: the paragraph flows, so keep it on the free left side of slides 2 and 4. */
 @media (max-width: 1199px) and (orientation: landscape) {
   .hero-slide__copy.hero-slide__copy--new-2 { width: 40%; }
   .hero-slide__copy.hero-slide__copy--new-4 { width: 42%; }
+  .hero-slide__copy.hero-slide__copy--new-5 { width: 33%; } /* stays left of the lit sign */
 }
-.hero-slider .hero-slide__copy--new-5 .hero-slide__title { white-space: nowrap; } /* one line, as in the design */
+/* slide 5 title wraps onto two lines so it stays on the dark left side, clear of the lit sign */
 
 /* Logo badge + tagline */
 .hero-slide__brand {
@@ -3274,3 +3275,19 @@ body:has(.cookie-consent) .back-to-top {
 .nav-list a { position: relative; top: 0.15em; }
 .lang a,
 .lang span { position: relative; top: 0.1em; }
+
+/* Slide 5: copy sits on the left of the collar wall; a soft shade from the left edge keeps it
+   readable over the small collars (Ömer 2026-12-27). */
+.hero-slide--s5::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.4) 28%, rgba(0, 0, 0, 0) 48%);
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  .hero-slide--s5::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0) 80%);
+  }
+}
