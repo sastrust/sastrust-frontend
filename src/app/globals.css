@@ -565,12 +565,15 @@ main > .section + .section {
   --hero-floor: clamp(11px, 3.2cqh, 14px);
   --hero-title-size: max(calc(3.1 * var(--u)), clamp(22px, 6.4cqh, 30px));
   --hero-title-tracking: -0.055em;
-  --hero-rule-width: max(calc(5.15 * var(--u)), 44px);
+  /* Rule, gaps and body from Ömer's overlay (2026-12-27): rule -5%, title baseline to rule -16%,
+     rule to first line -15%, body -27% with the same leading, one blank line between paragraphs. */
+  --hero-rule-width: max(calc(4.9 * var(--u)), 42px); /* was 5.15u / 44px */
   --hero-rule-height: max(calc(0.1 * var(--u)), 1.5px);
-  --hero-rule-gap-above: calc(2.6 * var(--u));
-  --hero-rule-gap-below: calc(2.9 * var(--u));
-  --hero-body-size: max(calc(0.8 * var(--u)), var(--hero-floor));
-  --hero-body-leading: 1.58;
+  --hero-rule-gap-above: calc(2.23 * var(--u)); /* was 2.6u */
+  --hero-rule-gap-below: calc(2.7 * var(--u)); /* was 2.9u */
+  /* body -16% and tighter leading (Ömer's "Metin boşlukları, yerleşim" drawing, 2026-12-27) */
+  --hero-body-size: max(calc(0.672 * var(--u)), clamp(9.2px, 2.69cqh, 11.76px)); /* was max(0.8u, clamp(11px, 3.2cqh, 14px)) */
+  --hero-body-leading: 1.27; /* was 1.58 */
   --hero-body-tracking: -0.02em;
   --hero-ink: #171717;
   --hero-rule-color: #6c7f98;
@@ -609,9 +612,9 @@ main > .section + .section {
 .hero-slider .hero-slide__copy .hero-slide__body p,
 .hero-slide__brand p { max-width: none; }
 
-.hero-slider .hero-slide__copy .hero-slide__body p + p { margin-top: 1.5em; }
+.hero-slider .hero-slide__copy .hero-slide__body p + p { margin-top: 1.58em; } /* one blank line */
 /* paragraph copy (slides 1 and 2): the gap between paragraphs tightens on short slides */
-.hero-slider .hero-slide__copy .hero-slide__body--paras p + p { margin-top: clamp(0.6em, 2.6cqh, 1.5em); }
+.hero-slider .hero-slide__copy .hero-slide__body--paras p + p { margin-top: clamp(0.6em, 2.6cqh, 1.58em); }
 .hero-slider .hero-slide__copy .hero-slide__body--paras p { color: inherit; max-width: 42em; } /* white on the dark slides; comfortable line length on wide screens */
 
 /* Colour and alignment variants */
@@ -626,6 +629,8 @@ main > .section + .section {
 /* Paragraph keeps its line breaks; every line but the last is stretched to the longest line. */
 .hero-slider .hero-slide__copy--justify .hero-slide__body { display: inline-block; width: max-content; max-width: 100%; }
 .hero-slider .hero-slide__copy--justify .hero-slide__body span:not(:last-child) { text-align: justify; text-align-last: justify; }
+/* --lead: the first sentence stands on its own line, left aligned; the rest is one justified block */
+.hero-slider .hero-slide__copy--lead .hero-slide__body span:first-child { text-align: left; text-align-last: left; }
 
 /* Per-slide positions. The copy box runs the full slide height; a spacer above the text is the
    designer's top offset (--copy-top) but shrinks when the slide is too short, so the text always
@@ -708,6 +713,8 @@ main > .section + .section {
   .hero-slider .hero-slide__copy .hero-slide__body br { display: none; }
   .hero-slider .hero-slide__copy--justify .hero-slide__body { display: block; width: auto; }
   .hero-slider .hero-slide__copy--justify .hero-slide__body span:not(:last-child) { text-align: inherit; text-align-last: auto; }
+  .hero-slider .hero-slide__copy--lead .hero-slide__body span:first-child { display: block; }
+  .hero-slider .hero-slide__copy--lead .hero-slide__body span:first-child::after { content: none; }
 }
 
 /* Portrait screens: one column on the left, logo at the bottom. (Short landscape screens such
@@ -715,8 +722,8 @@ main > .section + .section {
 @media (orientation: portrait) {
   .hero-slider {
     --hero-title-size: max(7vw, 30px);
-    --hero-rule-gap-above: 5vw;
-    --hero-rule-gap-below: 5vw;
+    --hero-rule-gap-above: 4.3vw; /* was 5vw */
+    --hero-rule-gap-below: 4.65vw; /* was 5vw */
     --hero-body-size: 14px;
   }
   .hero-slide__copy.hero-slide__copy--new-1,
@@ -3077,18 +3084,15 @@ body:has(.cookie-consent) .back-to-top {
   }
 }
 
-/* Phones: up to 20% taller than the drawing (its sides are cropped evenly), so the longer
-   paragraph copy of slides 1 and 2 clears the logo; never taller than the screen. */
 @media (orientation: portrait) and (max-width: 767px) {
   .hero-slider {
-    aspect-ratio: auto;
-    height: min(calc(100svh - var(--header-height)), calc(100vw * 1040 / 860 * 1.2));
+    aspect-ratio: 860 / 1040;
   }
 }
 
 @media (orientation: portrait) and (max-width: 400px) {
   .hero-slider {
-    height: min(calc(100svh - var(--header-height)), calc(100vw * 1000 / 750 * 1.2));
+    aspect-ratio: 750 / 1000;
   }
 }
 
@@ -3232,14 +3236,6 @@ body:has(.cookie-consent) .back-to-top {
   transition: opacity 0.2s ease;
 }
 .coming-soon__cta:hover { opacity: 0.85; }
-
-/* Very short slides (laptop zoomed in, phone on its side): slide 2's paragraphs need the whole
-   left column, so its logo moves to the bottom-right corner, as on slides 1, 3 and 5.
-   (Kept at the end of the file so it wins over the base logo positions.) */
-@container (orientation: landscape) and (max-height: 340px) {
-  .hero-slide__brand.hero-slide__brand--2 { left: auto; right: 3%; }
-  .hero-slide__copy.hero-slide__copy--new-2 { --copy-reserve: max(5cqh, 36px); }
-}
 
 /* Phones and tablets: slide 2's longer white paragraphs run over the white collars, so a soft
    shade behind the copy keeps them readable. */

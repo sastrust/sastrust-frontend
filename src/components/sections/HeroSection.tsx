@@ -25,9 +25,10 @@ const images = [
 
 // Every slide's title, rule and paragraph share one standard (globals.css "Hero slide text standard").
 // Only position, alignment and colour change per slide: --light = white text on a dark photo, --center = centred,
-// --justify = each paragraph line stretched to the longest one.
+// --justify = each paragraph line stretched to the longest one; --lead = first line stands alone, left aligned.
 const COPY_STYLE: Record<number, string> = {
-  1: " hero-slide__copy--light",
+  0: " hero-slide__copy--justify hero-slide__copy--lead",
+  1: " hero-slide__copy--light hero-slide__copy--justify hero-slide__copy--lead",
   2: " hero-slide__copy--center",
   3: " hero-slide__copy--light",
   4: " hero-slide__copy--light hero-slide__copy--justify",
