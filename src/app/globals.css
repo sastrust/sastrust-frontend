@@ -3253,3 +3253,13 @@ body:has(.cookie-consent) .back-to-top {
     pointer-events: none;
   }
 }
+
+/* Header: optical vertical centring (Ömer 2026-12-27, "hepsi dikeyde ortalı olsun"). The fonts
+   carry more room above the capitals than below, so centred boxes leave the letters sitting high.
+   Measured on the cap height: tagline 0.094em, menu 0.151em, TR / EN 0.098em too high. Shifts are
+   in em, so they follow the font size at every breakpoint. Logo and search icon are already
+   centred on their ink. */
+.header-tagline { padding-top: 0.19em; }
+.nav-list a { position: relative; top: 0.15em; }
+.lang a,
+.lang span { position: relative; top: 0.1em; }
