@@ -3225,3 +3225,5 @@ body:has(.cookie-consent) .back-to-top {
     transform-origin: 0 20%;
   }
 }
+
+.footer-phone { white-space: nowrap; }

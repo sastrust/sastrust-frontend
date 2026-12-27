@@ -53,8 +53,8 @@ export default function Footer({
               <li>
                 <a href={`mailto:${footer.email}`}>{footer.email}</a>
               </li>
-              {/* phone number goes here once Ömer sends it */}
-              {footer.phone ? <li>{footer.phone}</li> : null}
+              {/* placeholder until the real number arrives (Ömer 2026-12-27) */}
+              {footer.phone ? <li className="footer-phone">{footer.phone}</li> : null}
             </ul>
           </div>
         </div>
