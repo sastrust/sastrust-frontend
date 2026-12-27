@@ -756,9 +756,6 @@ main > .section + .section {
   overflow: hidden;
   color: #171717;
   background: #e8e8e5;
-  /* grey line under the slider, inside its height, so on landscape screens it always sits on the
-     bottom edge of the first screen, under the dots (Ömer 2026-12-27) */
-  border-bottom: 7px solid #f2f2f2;
 }
 
 .hero-slider__track {
@@ -882,7 +879,7 @@ main > .section + .section {
   position: absolute;
   z-index: 6;
   left: 50%;
-  bottom: 24px;
+  bottom: 31px; /* same place on screen as when the grey line sat inside the slider */
   display: flex;
   gap: 10px;
   transform: translateX(-50%);
@@ -1339,6 +1336,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 main > .section.origin-full {
   background: #fff;
+  /* Grey line between the slider and this section. Header + slider fill the first screen exactly,
+     so the line starts just below the screen edge and only shows once you scroll (Ömer 2026-12-27).
+     Hidden on portrait phones, where the slider is shorter than the screen. */
+  border-top: 7px solid #f2f2f2;
   /* Spacing from Ömer's mock (2026-12-27), measured on the letters at a 1440px screen and kept in
      proportion to the title size: grey line to title caps 93.6px, title baseline to paragraph caps
      83.6px, last paragraph baseline to the next section 92.7px. Phones scale down with the width. */
@@ -3290,4 +3291,8 @@ body:has(.cookie-consent) .back-to-top {
   .hero-slide--s5::after {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0) 80%);
   }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  main > .section.origin-full { border-top: 0; }
 }
