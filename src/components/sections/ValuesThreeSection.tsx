@@ -7,8 +7,8 @@ export default function ValuesThreeSection({
   title?: string;
   items: { title: string; subtitle?: string; body: string; accent?: string }[];
 }) {
-  // Flags were one colour per column; now all black (2026-12-15).
-  const flagColor = "#111";
+  // Flag colours, one per column in order (Ömer 2026-12-27): Innovation, Professionals, Technology, Excellence.
+  const flagColors = ["#414893", "#6eb05e", "#f6dc4b", "#9522bb"];
 
   return (
     <section className="section values-three">
@@ -24,7 +24,7 @@ export default function ValuesThreeSection({
             <div className="values-three-card" key={`${item.title}-${index}`}>
               <span
                 className="values-three-flag"
-                style={{ backgroundColor: flagColor }}
+                style={{ backgroundColor: flagColors[index % flagColors.length] }}
                 aria-hidden="true"
               />
               <div className="values-three-copy">
