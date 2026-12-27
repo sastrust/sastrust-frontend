@@ -64,7 +64,7 @@ function SlidePicture({ folder, alt, first }: { folder: string; alt: string; fir
   );
 }
 
-export default function HeroSection({ slides }: { slides: { imageUrl: string; imageAlt: string; logoUrl: string; titleLines: string[]; bodyLines: string[]; variant?: string; eyebrow?: string; tagline?: string[] }[] }) {
+export default function HeroSection({ slides }: { slides: { imageUrl: string; imageAlt: string; logoUrl: string; titleLines: string[]; bodyLines: string[]; bodyParagraphs?: string[]; variant?: string; eyebrow?: string; tagline?: string[] }[] }) {
   // The track holds a copy of the last slide before the first and a copy of the first
   // after the last, so the slider always moves forward: after the last slide it slides
   // on to the first-slide copy, then jumps (without animation) to the real first slide.
@@ -151,11 +151,10 @@ export default function HeroSection({ slides }: { slides: { imageUrl: string; im
                       : slide.eyebrow || slide.titleLines.map((line) => <span key={line}>{line}</span>)}
                   </TitleTag>
                   <span className="hero-slide__rule" aria-hidden="true" />
-                  {index === 0 && slide.bodyLines.length > 2 ? (
-                    // Slide 1 follows the design: an opening line, one running paragraph, then a closing line.
-                    <div className="hero-slide__body">
-                      <p>{slide.bodyLines[0]}{/[.!?]$/.test(slide.bodyLines[0]) ? null : <span className="hero-slide__stop">.</span>}<br />{" "}{slide.bodyLines.slice(1, -1).map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)).join(" ")}</p>
-                      <p>{slide.bodyLines[slide.bodyLines.length - 1]}</p>
+                  {slide.bodyParagraphs?.length ? (
+                    // Paragraph copy (slides 1 and 2, 2026-12-27): each paragraph wraps by itself at every size.
+                    <div className="hero-slide__body hero-slide__body--paras">
+                      {slide.bodyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
                   ) : (
                     <p className="hero-slide__body">{slide.bodyLines.map((line) => <span key={line}>{line}</span>)}</p>

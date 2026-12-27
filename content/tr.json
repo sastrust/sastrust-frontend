@@ -20,14 +20,11 @@
           "titleLines": [
             "behind the seen."
           ],
-          "bodyLines": [
-            "At SASTRUST, we focus on what's behind excellence",
-            "We work towards creating something perfect",
-            "A simple yet powerful approach.",
-            "Concerned with the small details you don't see but feel Fool the quality behind, foel the expertise behind",
-            "The details we don't see shape how we understand the world",
-            "True experts work those hidden details.",
-            "Our touch may not be obvious, but it's folt where it matters most"
+          "bodyParagraphs": [
+            "At SASTRUST, we believe excellence begins with what remains unseen.",
+            "We pursue perfection through a simple yet powerful philosophy: attention to the details that often go unnoticed, yet make all the difference.",
+            "Because true quality is not always visible. It is felt in every detail, experienced through expertise, and reflected in the final result.",
+            "Our touch may go unseen, but its impact is felt where it matters most."
           ],
           "imageUrl": "/components/hero/sastrust-slider-1-transparent.png",
           "imageAlt": "Flowing white Sastrust interlining fabric",
@@ -41,10 +38,11 @@
           "variant": "details",
           "eyebrow": "details define the object.",
           "titleLines": [],
-          "bodyLines": [
+          "bodyParagraphs": [
             "Exceptional garments are shaped by the details beneath the surface.",
-            "Our top fuses provide the structure, comfort, and refinement that",
-            "professionals recognize in every finished piece."
+            "Our top-quality interlinings provide the foundation for structure, comfort, and refinement that professionals recognize in every finished piece.",
+            "Designed to enhance the character and performance of every garment, our solutions ensure lasting shape, superior stability, and a flawless finish.",
+            "True quality is not always what you see, but what lies beneath. Every layer matters, every detail has a purpose, and every choice contributes to the excellence of the final creation."
           ],
           "imageUrl": "/components/hero/slider2-real.png",
           "imageAlt": "Shirt collar, cuff and tailoring tools on a felt-textured surface",

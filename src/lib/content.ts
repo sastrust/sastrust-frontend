@@ -44,6 +44,8 @@ const normalizeContent = (raw: unknown) => ({
         eyebrow: asString(pick(slide, "eyebrow")),
         titleLines: asArray(pick(slide, "titleLines"), (line) => asString(line)),
         bodyLines: asArray(pick(slide, "bodyLines"), (line) => asString(line)),
+        // one entry per paragraph; the text wraps by itself at every screen size
+        bodyParagraphs: asArray(pick(slide, "bodyParagraphs"), (line) => asString(line)),
         imageUrl: asString(pick(slide, "imageUrl")),
         imageAlt: asString(pick(slide, "imageAlt")),
         logoUrl: asString(pick(slide, "logoUrl")),

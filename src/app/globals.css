@@ -608,6 +608,9 @@ main > .section + .section {
 .hero-slide__brand p { max-width: none; }
 
 .hero-slider .hero-slide__copy .hero-slide__body p + p { margin-top: 1.5em; }
+/* paragraph copy (slides 1 and 2): the gap between paragraphs tightens on short slides */
+.hero-slider .hero-slide__copy .hero-slide__body--paras p + p { margin-top: clamp(0.6em, 2.6cqh, 1.5em); }
+.hero-slider .hero-slide__copy .hero-slide__body--paras p { color: inherit; max-width: 42em; } /* white on the dark slides; comfortable line length on wide screens */
 
 /* Colour and alignment variants */
 .hero-slider .hero-slide__copy--light {
@@ -651,7 +654,7 @@ main > .section + .section {
 .hero-slide__copy.hero-slide__copy--new-5 { left: 63.1%; width: 32%; --copy-top: 39.5cqh; --copy-reserve: calc(6.2cqh + var(--brand-h)); }
 /* Narrow landscape screens: the paragraph flows, so keep it on the free left side of slides 2 and 4. */
 @media (max-width: 1199px) and (orientation: landscape) {
-  .hero-slide__copy.hero-slide__copy--new-2 { width: 36%; }
+  .hero-slide__copy.hero-slide__copy--new-2 { width: 40%; }
   .hero-slide__copy.hero-slide__copy--new-4 { width: 42%; }
 }
 .hero-slider .hero-slide__copy--new-5 .hero-slide__title { white-space: nowrap; } /* one line, as in the design */
@@ -696,14 +699,11 @@ main > .section + .section {
 /* The designer's line breaks only hold where the copy is wide enough for them (landscape,
    1200px and up). Narrower screens let the paragraph flow naturally, left aligned. */
 .hero-slider .hero-slide__copy .hero-slide__title { text-wrap: balance; }
-/* Full stop that only shows once the first line no longer ends on a line break. */
-.hero-slider .hero-slide__copy .hero-slide__body .hero-slide__stop { display: none; }
 @media (max-width: 1199px), (orientation: portrait) {
   .hero-slider .hero-slide__copy .hero-slide__body { text-wrap: pretty; }
   .hero-slider .hero-slide__copy .hero-slide__body span { display: inline; }
   .hero-slider .hero-slide__copy .hero-slide__body span:not(:last-child)::after { content: " "; }
   .hero-slider .hero-slide__copy .hero-slide__body br { display: none; }
-  .hero-slider .hero-slide__copy .hero-slide__body .hero-slide__stop { display: inline; }
   .hero-slider .hero-slide__copy--justify .hero-slide__body { display: block; width: auto; }
   .hero-slider .hero-slide__copy--justify .hero-slide__body span:not(:last-child) { text-align: inherit; text-align-last: auto; }
 }
@@ -3075,15 +3075,18 @@ body:has(.cookie-consent) .back-to-top {
   }
 }
 
+/* Phones: up to 20% taller than the drawing (its sides are cropped evenly), so the longer
+   paragraph copy of slides 1 and 2 clears the logo; never taller than the screen. */
 @media (orientation: portrait) and (max-width: 767px) {
   .hero-slider {
-    aspect-ratio: 860 / 1040;
+    aspect-ratio: auto;
+    height: min(calc(100svh - var(--header-height)), calc(100vw * 1040 / 860 * 1.2));
   }
 }
 
 @media (orientation: portrait) and (max-width: 400px) {
   .hero-slider {
-    aspect-ratio: 750 / 1000;
+    height: min(calc(100svh - var(--header-height)), calc(100vw * 1000 / 750 * 1.2));
   }
 }
 
@@ -3227,3 +3230,24 @@ body:has(.cookie-consent) .back-to-top {
   transition: opacity 0.2s ease;
 }
 .coming-soon__cta:hover { opacity: 0.85; }
+
+/* Very short slides (laptop zoomed in, phone on its side): slide 2's paragraphs need the whole
+   left column, so its logo moves to the bottom-right corner, as on slides 1, 3 and 5.
+   (Kept at the end of the file so it wins over the base logo positions.) */
+@container (orientation: landscape) and (max-height: 340px) {
+  .hero-slide__brand.hero-slide__brand--2 { left: auto; right: 3%; }
+  .hero-slide__copy.hero-slide__copy--new-2 { --copy-reserve: max(5cqh, 36px); }
+}
+
+/* Phones and tablets: slide 2's longer white paragraphs run over the white collars, so a soft
+   shade behind the copy keeps them readable. */
+@media (orientation: portrait) {
+  .hero-slide--s2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0) 85%);
+    pointer-events: none;
+  }
+}
