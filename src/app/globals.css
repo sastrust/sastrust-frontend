@@ -39,9 +39,11 @@
   --container: 1120px;
   --gutter: clamp(20px, 3.8vw, 56px);
   --radius: 10px;
+  /* Logo band -25%, menu band -13% (Ömer's grid drawing, 2026-12-27: logo 9.1 -> 6.8 squares,
+     menu 8.8 -> 7.7 squares); the black tagline bar keeps its height. */
   --header-top-height: 34px;
-  --header-logo-height: 58px;
-  --header-nav-height: 54px;
+  --header-logo-height: 44px; /* was 58px */
+  --header-nav-height: 47px; /* was 54px */
   --header-height: calc(
     var(--header-top-height) + var(--header-logo-height) + var(--header-nav-height)
   );
@@ -223,7 +225,7 @@ main {
   align-items: center;
   justify-content: center;
   width: 40px;
-  height: 40px;
+  height: min(40px, var(--header-nav-height)); /* never taller than the menu band */
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -2528,8 +2530,8 @@ body:has(.cookie-consent) .back-to-top {
   :root {
     --gutter: 20px;
     --header-top-height: 30px;
-    --header-logo-height: 54px;
-    --header-nav-height: 50px;
+    --header-logo-height: 41px; /* was 54px */
+    --header-nav-height: 44px; /* was 50px */
   }
 
   .section {
@@ -3100,8 +3102,8 @@ body:has(.cookie-consent) .back-to-top {
 @media (orientation: landscape) and (max-height: 760px) {
   :root {
     --header-top-height: 26px;
-    --header-logo-height: 46px;
-    --header-nav-height: 44px;
+    --header-logo-height: 35px; /* was 46px */
+    --header-nav-height: 38px; /* was 44px */
   }
   .header-tagline { font-size: 11px; }
   .brand-mark { width: 118px; }
@@ -3111,8 +3113,8 @@ body:has(.cookie-consent) .back-to-top {
 @media (orientation: landscape) and (max-height: 480px) {
   :root {
     --header-top-height: 22px;
-    --header-logo-height: 38px;
-    --header-nav-height: 38px;
+    --header-logo-height: 29px; /* was 38px */
+    --header-nav-height: 33px; /* was 38px */
   }
   .header-tagline { font-size: 10px; }
   .brand-mark { width: 96px; }
