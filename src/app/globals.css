@@ -653,13 +653,14 @@ main > .section + .section {
 }
 .hero-slider .hero-slide__copy--justify .hero-slide__body { align-self: flex-start; }
 .hero-slide__copy.hero-slide__copy--new-1 { left: 16.8%; width: 38%; --copy-top: 48.5cqh; }
-.hero-slide__copy.hero-slide__copy--new-2 { left: 7.4%; width: 46%; --copy-top: 14cqh; --copy-reserve: calc(9.2cqh + var(--brand-h)); }
+/* Slides 2, 4, 5: title top at 29% of the slider height, a little above the middle (Ömer 2026-12-27; was 14%) */
+.hero-slide__copy.hero-slide__copy--new-2 { left: 7.4%; width: 46%; --copy-top: 29cqh; --copy-reserve: calc(9.2cqh + var(--brand-h)); }
 /* Slide 3: the paragraph sits where the third design puts it (bottom 20.5%); title and rule stack above it. */
 .hero-slide__copy.hero-slide__copy--new-3 { left: 50%; width: 60%; transform: translateX(-50%); --copy-reserve: 4cqh; }
 .hero-slider .hero-slide__copy--new-3::before { flex: 1 1 0; }
 .hero-slider .hero-slide__copy--new-3::after { content: ""; flex: 0 1 calc(20.5cqh - 4cqh); min-height: max(5cqh, 44px); }
-.hero-slide__copy.hero-slide__copy--new-4 { left: 8.4%; width: 46%; --copy-top: 14.2cqh; --copy-reserve: calc(5.8cqh + var(--brand-h)); }
-.hero-slide__copy.hero-slide__copy--new-5 { left: 8.4%; width: 46%; --copy-top: 14.2cqh; --copy-reserve: calc(6.2cqh + var(--brand-h)); } /* same place as slide 4: the right side is too busy to read (Ömer 2026-12-27; was left 63.1%, top 39.5cqh) */
+.hero-slide__copy.hero-slide__copy--new-4 { left: 8.4%; width: 46%; --copy-top: 29cqh; --copy-reserve: calc(5.8cqh + var(--brand-h)); }
+.hero-slide__copy.hero-slide__copy--new-5 { left: 8.4%; width: 46%; --copy-top: 29cqh; --copy-reserve: calc(6.2cqh + var(--brand-h)); } /* same place as slide 4: the right side is too busy to read (Ömer 2026-12-27; was left 63.1%, top 39.5cqh) */
 /* Narrow landscape screens: the paragraph flows, so keep it on the free left side of slides 2 and 4. */
 @media (max-width: 1199px) and (orientation: landscape) {
   .hero-slide__copy.hero-slide__copy--new-2 { width: 40%; }
@@ -733,6 +734,10 @@ main > .section + .section {
   .hero-slide__copy.hero-slide__copy--new-4,
   .hero-slide__copy.hero-slide__copy--new-5 { left: 8%; width: 84%; --copy-top: 10cqh; --copy-reserve: calc(10cqh + 96px); }
   .hero-slide__copy.hero-slide__copy--new-3 { left: 50%; width: 84%; --copy-top: 10cqh; --copy-reserve: calc(10cqh + 96px); }
+  /* slides 2, 4, 5 sit a little lower, as on desktop; the spacer shrinks if the text gets near the logo */
+  .hero-slide__copy.hero-slide__copy--new-2,
+  .hero-slide__copy.hero-slide__copy--new-4,
+  .hero-slide__copy.hero-slide__copy--new-5 { --copy-top: 20cqh; }
   .hero-slider .hero-slide__copy--new-3::before { flex: 0 1 calc(10cqh - 4cqh); }
   .hero-slider .hero-slide__copy--new-3::after { display: none; }
   .hero-slider .hero-slide__copy.hero-slide__copy--new-5 .hero-slide__title { text-wrap: balance; }
