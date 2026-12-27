@@ -579,7 +579,7 @@ main > .section + .section {
 .hero-slider .hero-slide__copy .hero-slide__title {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: var(--hero-title-size);
+  font-size: calc(var(--hero-title-size) * 0.9); /* -10% on every screen (Ömer's overlay, 2026-12-27) */
   line-height: 1;
   letter-spacing: var(--hero-title-tracking);
   text-transform: lowercase; /* standard: every slide title is all lower case, like "behind the seen." */
