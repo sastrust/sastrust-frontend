@@ -160,7 +160,7 @@ main {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  width: 142px;
+  width: 88px; /* was 142px; -38% (Ömer's comparison, 2026-12-27) */
   color: var(--ink);
 }
 
@@ -2675,7 +2675,7 @@ body:has(.cookie-consent) .back-to-top {
   }
 
   .brand-mark {
-    width: 124px;
+    width: 77px; /* was 124px */
   }
 
   .header-actions {
@@ -3106,7 +3106,7 @@ body:has(.cookie-consent) .back-to-top {
     --header-nav-height: 38px; /* was 44px */
   }
   .header-tagline { font-size: 11px; }
-  .brand-mark { width: 118px; }
+  .brand-mark { width: 73px; } /* was 118px */
   .nav-list a { font-size: 16px; }
 }
 
@@ -3117,7 +3117,7 @@ body:has(.cookie-consent) .back-to-top {
     --header-nav-height: 33px; /* was 38px */
   }
   .header-tagline { font-size: 10px; }
-  .brand-mark { width: 96px; }
+  .brand-mark { width: 60px; } /* was 96px */
   .nav-list a { font-size: 15px; }
 }
 
@@ -3259,7 +3259,13 @@ body:has(.cookie-consent) .back-to-top {
    Measured on the cap height: tagline 0.094em, menu 0.151em, TR / EN 0.098em too high. Shifts are
    in em, so they follow the font size at every breakpoint. Logo and search icon are already
    centred on their ink. */
-.header-tagline { padding-top: 0.19em; }
+/* Tagline: regular weight, wide letters (Archivo wide, the site's stand-in for Acumin Pro Wide). */
+.header-tagline {
+  font-family: var(--font-wide, var(--font-body));
+  font-stretch: 125%;
+  font-weight: 400;
+  letter-spacing: 0.015em; /* letters are wider, so tracking tightens and the line keeps its old width */
+}
 .nav-list a { position: relative; top: 0.15em; }
 .lang a,
 .lang span { position: relative; top: 0.1em; }
