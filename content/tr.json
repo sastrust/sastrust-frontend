@@ -372,6 +372,66 @@
       "eyebrow": "Yakında",
       "body": "Bu sayfa hazırlanıyor. O zamana kadar sorularınız için bize iletişim sayfasından ulaşabilirsiniz.",
       "cta": "İletişime geçin"
+    },
+    "about": {
+      "hero": {
+        "title": "excellence begins with what remains unseen.",
+        "body": "Some of the most important elements of a garment are never seen, yet they define how it looks, feels and performs. SASTRUST combines industry experience, product knowledge and technical expertise to create interlining solutions that support the quality of modern garment manufacturing.",
+        "tagline": [
+          "Original Sastrust",
+          "Interlining & Top Fuse"
+        ]
+      },
+      "values": {
+        "title": "Our Values",
+        "items": [
+          {
+            "title": "Experience",
+            "body": "Knowledge built through years of textile industry experience allows us to understand the details that matter. We turn practical expertise into reliable interlining solutions."
+          },
+          {
+            "title": "Partnership",
+            "body": "We believe strong products begin with strong relationships. By working closely with our customers, we develop solutions that respond to their needs and support their success."
+          },
+          {
+            "title": "Affordability",
+            "body": "Quality and commercial value should go hand in hand. We focus on delivering dependable solutions that balance performance, efficiency and cost."
+          }
+        ]
+      },
+      "stories": [
+        {
+          "title": "Experience behind every detail",
+          "paragraphs": [
+            "SASTRUST brings together a team of textile professionals with more than 30 years of industry experience. Built on accumulated knowledge, technical understanding and a commitment to quality, we specialize in developing interlining solutions that meet the evolving needs of modern garment manufacturing.",
+            "Our experience shapes every formulation, every product and every partnership."
+          ]
+        },
+        {
+          "title": "The Knowledge Behind the Product.",
+          "paragraphs": [
+            "Behind every successful interlining solution lies a combination of material knowledge, formulation expertise and technical understanding. We bring these elements together through product development and a practical understanding of garment manufacturing requirements.",
+            "From initial development to the finished application, our focus is on finding the right solution for every requirement."
+          ]
+        }
+      ],
+      "partnership": {
+        "title": "A Partnership Beyond the Product",
+        "paragraphs": [
+          "Every customer and every application comes with different requirements. We work alongside our partners to understand their needs, provide development support and deliver tailored interlining solutions.",
+          "Our approach goes beyond supplying a product. It is about sharing knowledge, supporting applications and building relationships that create long-term value."
+        ]
+      },
+      "unseen": {
+        "title": "What Remains Unseen Makes All the Difference",
+        "body": "The right interlining brings together structure, performance and the character of a finished garment. At Sastrust, we believe excellence is built into every detail, even the ones you never see.",
+        "productsLabel": "Discover our products",
+        "contactLabel": "Contact",
+        "tagline": [
+          "Original Sastrust",
+          "Interlining & Top Fuse"
+        ]
+      }
     }
   }
 }

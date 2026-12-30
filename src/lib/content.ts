@@ -18,6 +18,16 @@ const asString = (value: unknown) => (typeof value === "string" ? value : "");
 const asArray = <T>(value: unknown, map: (item: unknown) => T): T[] =>
   Array.isArray(value) ? value.map(map) : [];
 
+const titleAndBody = (value: unknown) => ({
+  title: asString(pick(value, "title")),
+  body: asString(pick(value, "body")),
+});
+
+const titleAndParagraphs = (value: unknown) => ({
+  title: asString(pick(value, "title")),
+  paragraphs: asArray(pick(value, "paragraphs"), asString),
+});
+
 const normalizeContent = (raw: unknown) => ({
   navigation: {
     home: asString(pick(raw, "navigation", "home")),
@@ -61,6 +71,24 @@ const normalizeContent = (raw: unknown) => ({
         title: asString(pick(item, "title")),
         body: asString(pick(item, "body")),
       })),
+    },
+    about: {
+      hero: {
+        ...titleAndBody(pick(raw, "components", "about", "hero")),
+        tagline: asArray(pick(raw, "components", "about", "hero", "tagline"), asString),
+      },
+      values: {
+        title: asString(pick(raw, "components", "about", "values", "title")),
+        items: asArray(pick(raw, "components", "about", "values", "items"), titleAndBody),
+      },
+      stories: asArray(pick(raw, "components", "about", "stories"), titleAndParagraphs),
+      partnership: titleAndParagraphs(pick(raw, "components", "about", "partnership")),
+      unseen: {
+        ...titleAndBody(pick(raw, "components", "about", "unseen")),
+        productsLabel: asString(pick(raw, "components", "about", "unseen", "productsLabel")),
+        contactLabel: asString(pick(raw, "components", "about", "unseen", "contactLabel")),
+        tagline: asArray(pick(raw, "components", "about", "unseen", "tagline"), asString),
+      },
     },
     editorial: {
       eyebrow: asString(pick(raw, "components", "editorial", "eyebrow")),

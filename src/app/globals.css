@@ -3227,3 +3227,240 @@ body:has(.cookie-consent) .back-to-top {
 }
 
 .footer-phone { white-space: nowrap; }
+
+
+/* ------------------------------------------------------------------------------------------
+   About page (AboutSections.tsx), laid out after Ömer's Keynote deck (2026-12-30).
+   Landscape: each band fills the screen under the header and scales with --u, like the home
+   slider. Portrait: everything stacks and the text flows naturally.
+   ------------------------------------------------------------------------------------------ */
+.about-picture { position: relative; overflow: hidden; background: #e4e4e1; }
+.about-picture img { object-fit: cover; }
+
+/* Hero: the home slider's box, title standard and logo; one still picture, title mid-left */
+.about-hero__slide { cursor: default; user-select: auto; }
+.about-hero__slide:active { cursor: default; }
+.about-hero__slide::before { display: none; }
+.about-hero__image { object-fit: cover; }
+/* soft shade so the white title and logo stay readable on the light fabric */
+.about-hero__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 95% 100%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 50%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.54) 0%, rgba(0, 0, 0, 0.46) 48%, rgba(0, 0, 0, 0.08) 82%);
+  pointer-events: none;
+}
+.hero-slider .about-hero__copy { left: 7.4%; width: 46%; --copy-top: 50cqh; }
+.hero-slider .about-hero__copy .hero-slide__title { white-space: nowrap; }
+.hero-slide__brand.about-hero__brand p { color: #fff; }
+
+/* Values: three centred columns with thin dividers */
+.about-values { padding: clamp(56px, 9vw, 150px) 0; background: #f7f7f6; }
+.about-values__title {
+  font-family: var(--font-wide, var(--font-headline));
+  font-stretch: 112%;
+  font-weight: 500;
+  font-size: clamp(24px, 2.3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #1c1c1c;
+}
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(36px, 4.5vw, 72px);
+  list-style: none;
+}
+.about-values__grid li { padding: 0 clamp(16px, 2.2vw, 32px); text-align: center; }
+.about-values__grid li + li { border-left: 1px solid #dcdcda; }
+.about-values__icon { display: flex; align-items: center; justify-content: center; height: 50px; }
+.about-values__grid h3 {
+  margin: 16px 0 12px;
+  font-family: var(--font-wide, var(--font-headline));
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.about-values__grid p { max-width: 34ch; margin: 0 auto; font-size: 15px; line-height: 1.5; color: #333; }
+
+/* Stories: rule on top, picture and text swap sides on every row */
+.about-stories { padding: 0 0 clamp(56px, 8vw, 130px); background: #f7f7f6; }
+.about-story { display: flex; align-items: flex-start; justify-content: space-between; border-top: 1px solid #8b8b88; }
+.about-story + .about-story { margin-top: clamp(48px, 7vw, 110px); }
+.about-story:nth-child(odd) { flex-direction: row-reverse; }
+/* 5:4 panels, flush with the rule on top. The pictures are cut-outs, so the panel is white. */
+.about-story .about-picture { flex: 0 0 47%; aspect-ratio: 5 / 4; background: #fff; }
+/* the shirt is shown whole; the pattern sheets fill the panel and run off its edges like a photo */
+.about-story:nth-child(1) .about-picture img { object-fit: contain; padding: 3%; }
+.about-story:nth-child(2) .about-picture img { object-position: 50% 18%; }
+.about-story__copy { flex: 0 1 39%; padding-top: clamp(20px, 2.4vw, 34px); }
+/* text on the right: as wide as a picture, so it starts where the picture in the row above starts (Ömer, 2026-12-30) */
+.about-story:nth-child(even) .about-story__copy { flex: 0 0 47%; }
+/* Same look as the home slider's text standard: lower case title, tight body, but no
+   rule between them (Ömer 2026-12-30). The body is a little larger than on the slider, for reading. */
+.about-story__copy h2 {
+  font-family: var(--font-body);
+  font-weight: 400; /* not bold (Ömer 2026-12-30); Regular is the thinnest Acumin Pro we have, use Light if it arrives */
+  font-size: clamp(27px, 2.79vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: #171717;
+}
+.about-story__copy p { text-wrap: wrap; font-size: 16px; line-height: 1.35; letter-spacing: -0.02em; color: #171717; }
+.about-story__copy h2 + p { margin-top: 18px; }
+.about-story__copy p + p { margin-top: 1.2em; }
+
+/* Picture + title bands */
+.about-band {
+  --band-h: max(calc(100svh - var(--header-height)), 240px);
+  --u: min(1vw, calc(var(--band-h) * 0.024));
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--band-h);
+  overflow: hidden;
+  background: #fff;
+}
+.about-band + .about-band { border-top: 1px solid var(--section-divider); }
+.about-band__title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: max(min(calc(2.79 * var(--u)), 44px), 20px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: #171717;
+}
+.about-band__body {
+  max-width: min(40vw, 460px);
+  margin-top: 18px;
+  font-size: max(min(calc(1.12 * var(--u)), 16px), 13px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #171717;
+}
+.about-band__body p { color: inherit; text-wrap: wrap; }
+.about-band__body p + p { margin-top: 1.2em; }
+/* same button as the coming-soon page and the home collection band; the second one is outlined */
+.about-band__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: max(min(calc(2 * var(--u)), 28px), 16px); }
+.about-band__btn {
+  padding: max(min(calc(0.8 * var(--u)), 12px), 8px) max(min(calc(1.8 * var(--u)), 26px), 16px);
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  font-size: max(min(calc(1.12 * var(--u)), 16px), 13px);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.about-band__btn:hover { opacity: 0.85; }
+.about-band__btn--outline { background: transparent; color: #111; }
+.about-brand img { width: max(calc(3.9 * var(--u)), 34px); height: auto; }
+.about-brand p {
+  margin-top: calc(0.6 * var(--u));
+  font-weight: 700;
+  font-size: max(calc(1.1 * var(--u)), 11px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: #111;
+  white-space: nowrap;
+}
+.about-brand span { display: block; }
+
+/* partnership: text on the left, rope against the right edge. The picture is a cut-out with a
+   transparent ground, so the section's colour shows through and there is no edge between them.
+   Heading and text match the story rows above. */
+.about-band--partnership { background: #ebebe8; }
+/* the rope is centred in its file, so its centre sits at 75% of the section */
+.about-band--partnership .about-band__figure { position: absolute; left: 75%; top: 0; height: 100%; aspect-ratio: 2 / 3; transform: translateX(-50%); }
+.about-band--partnership .about-picture { height: 100%; background: none; }
+.about-band--partnership .about-picture img { object-fit: contain; }
+.about-band--partnership .about-brand { position: absolute; right: 5.5%; bottom: 9%; }
+.about-band--partnership .about-band__copy { position: relative; margin-left: 6.4%; }
+
+/* unseen: picture on the left, title beside it, logo bottom right */
+.about-band--unseen .about-picture { flex: none; aspect-ratio: 0.578; background: none; }
+/* Lined up with the partnership band above (Ömer, 2026-12-30): the picture starts where that
+   heading starts (6.4%), the heading and text end where the visible knot ends (centre 75% plus
+   0.1836 of the band's height). Picture, gap and one-line heading share that span: the picture
+   gives way first; on wide screens it reaches 92% of the height and the heading grows instead.
+   18.05 is the heading's width in em, so it changes if the title's wording changes. */
+@media (orientation: landscape) {
+  .about-band--unseen {
+    container-type: inline-size;
+    --title-em: 18.05;
+    --title-base: max(min(calc(2.79 * var(--u)), 44px), 20px);
+    --gap: 4.5cqw;
+    --span: calc(68.6cqw + 0.1836 * var(--band-h));
+    --picture-max: calc(0.5318 * var(--band-h));
+    --title-size: max(var(--title-base), calc((var(--span) - var(--picture-max) - var(--gap)) / var(--title-em)));
+  }
+  .about-band--unseen .about-picture {
+    width: min(var(--picture-max), calc(var(--span) - var(--title-em) * var(--title-base) - var(--gap)));
+    margin-left: 6.4%;
+  }
+  .about-band--unseen .about-band__copy { flex: none; margin-left: var(--gap); }
+  .about-band--unseen .about-band__title {
+    font-size: var(--title-size);
+    white-space: nowrap;
+  }
+  /* the text wraps at the heading's width, so both end on the same line; it grows with a large heading */
+  .about-band--unseen .about-band__body {
+    max-width: none;
+    width: 0;
+    min-width: 100%;
+    font-size: max(min(calc(1.12 * var(--u)), 16px), 13px, calc(0.36 * var(--title-size)));
+  }
+  .about-band--unseen .about-band__body p { max-width: none; }
+}
+.about-band--unseen .about-brand { position: absolute; right: 5.5%; bottom: 9%; }
+
+@media (orientation: portrait) {
+  /* the spacer above the title shrinks when the text would reach the logo */
+  .hero-slider .about-hero__copy { left: 8%; width: 84%; --copy-top: 46cqh; --copy-reserve: calc(10cqh + 72px); }
+  .hero-slider .about-hero__copy .hero-slide__title { white-space: normal; }
+  .about-hero__image { object-position: 18% center; } /* the figure and the hand */
+  /* the text spans the full width here, so the shade runs top to bottom instead */
+  .about-hero__slide::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.56) 42%, rgba(0, 0, 0, 0.6) 100%); }
+
+  .about-band { display: block; height: auto; }
+  .about-band__title { font-size: clamp(27px, 5vw, 40px); }
+  .about-band__body { max-width: 60ch; font-size: 16px; }
+  .about-band__actions { gap: 10px; }
+  .about-band__btn { padding: 12px 16px; font-size: 15px; }
+  .about-brand img { width: 52px; }
+  .about-brand p { margin-top: 8px; font-size: 13px; }
+
+
+  .about-band--partnership,
+  .about-band--unseen { display: flex; flex-direction: column; align-items: stretch; }
+  .about-band--partnership .about-brand { right: 8%; bottom: 44px; }
+  .about-band--partnership .about-band__copy { order: -1; margin: 0; padding: 48px 8% 32px; }
+  /* the rope starts under the text here: it fades in instead of starting with a cut */
+  .about-band--partnership .about-picture { mask-image: linear-gradient(180deg, transparent 0%, #000 22%); }
+  .about-band--partnership .about-band__figure { position: relative; left: auto; transform: none; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+
+  .about-band--unseen .about-picture { height: auto; margin: 48px 8% 0; aspect-ratio: 4 / 5; }
+  .about-band--unseen .about-picture img { object-position: center top; }
+  .about-band--unseen .about-band__copy { margin: 0; padding: 32px 8% 0; }
+  .about-band--unseen .about-brand { position: static; padding: 32px 8% 48px; }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .about-values__grid { grid-template-columns: 1fr; }
+  .about-values__grid li { padding: 28px 0; }
+  .about-values__grid li + li { border-left: 0; border-top: 1px solid #dcdcda; }
+  .about-story,
+  .about-story:nth-child(odd) { display: block; }
+}
