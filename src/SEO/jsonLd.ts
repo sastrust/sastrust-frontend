@@ -1,6 +1,6 @@
 // File: src/SEO/jsonLd.ts
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "../lib/i18n";
-import type { ProductItem, ProductLocaleSlugs } from "../lib/products";
+import { describeEntry, formatProduct, getLabels, type CatalogEntry, type Product } from "../lib/catalog";
+import { DEFAULT_LOCALE, type Locale } from "../lib/i18n";
 import { getSiteUrl } from "./metadata";
 
 const BRAND_NAME = "Sastrust";
@@ -15,10 +15,6 @@ const toLocalePath = (locale: Locale, routePath: string) => {
 };
 
 const absoluteUrl = (routePath: string) => new URL(routePath, SITE_URL).toString();
-
-const stripHtml = (value: string) => value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-
-const uniqueImages = (images: string[]) => Array.from(new Set(images.filter(Boolean)));
 
 export const buildOrganizationJsonLd = () => ({
   "@context": "https://schema.org",
@@ -36,80 +32,51 @@ export const buildWebSiteJsonLd = (locale: Locale) => ({
   inLanguage: locale,
 });
 
-export const buildBreadcrumbJsonLd = ({
-  locale,
-  productTitle,
-  productSlug,
-}: {
-  locale: Locale;
-  productTitle: string;
-  productSlug: string;
-}) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
+export const buildBreadcrumbJsonLd = ({ locale, entry }: { locale: Locale; entry: CatalogEntry }) => {
+  const labels = getLabels(locale);
+  const { category, product } = entry;
+  const crumbs = [
+    { name: labels.home, path: "/" },
+    { name: labels.products, path: "/products" },
+    { name: category.name, path: `/products/${category.slug}` },
+    ...(product ? [{ name: product.name, path: `/products/${product.slug}` }] : []),
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(({ name, path }, index) => ({
       "@type": "ListItem",
-      position: 1,
-      name: locale === "tr" ? "Ana Sayfa" : "Home",
-      item: absoluteUrl(toLocalePath(locale, "/")),
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: locale === "tr" ? "Ürünler" : "Products",
-      item: absoluteUrl(toLocalePath(locale, "/products")),
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: productTitle,
-      item: absoluteUrl(toLocalePath(locale, `/products/${productSlug}`)),
-    },
-  ],
-});
+      position: index + 1,
+      name,
+      item: absoluteUrl(toLocalePath(locale, path)),
+    })),
+  };
+};
 
 export const buildProductJsonLd = ({
   locale,
+  entry,
   product,
-  localizedSlugs,
 }: {
   locale: Locale;
-  product: ProductItem;
-  localizedSlugs?: ProductLocaleSlugs;
+  entry: CatalogEntry;
+  product: Product;
 }) => {
-  const images = uniqueImages([
-    product.imageUrl,
-    product.detail.mainImageUrl,
-    ...product.detail.gallery,
-  ]).map((image) => absoluteUrl(image));
-
-  const alternateUrls = SUPPORTED_LOCALES.reduce<Record<string, string>>((acc, localeKey) => {
-    const localizedSlug = localizedSlugs?.[localeKey];
-    const targetSlug = localizedSlug || product.slug;
-    acc[localeKey] = absoluteUrl(toLocalePath(localeKey, `/products/${targetSlug}`));
-    return acc;
-  }, {});
+  const labels = getLabels(locale);
+  const values = formatProduct(product, locale);
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: stripHtml(product.title),
-    description: stripHtml(product.subtitle || product.detail.body),
-    image: images,
-    sku: product.productKey || product.slug,
-    category: locale === "tr" ? "Gömlek Telası" : "Shirt Interlining",
-    brand: {
-      "@type": "Brand",
-      name: BRAND_NAME,
-    },
-    url: alternateUrls[locale],
-    inLanguage: locale,
-    isRelatedTo: Object.values(alternateUrls),
-    additionalProperty: Object.entries(product.parameters).map(([name, value]) => ({
-      "@type": "PropertyValue",
-      name,
-      value: Array.isArray(value) ? value.join(", ") : value,
-    })),
+    name: `Sastrust ${product.name}`,
+    description: describeEntry(entry, locale),
+    sku: product.name,
+    category: `${entry.group.name} > ${entry.category.name}`,
+    brand: { "@type": "Brand", name: BRAND_NAME },
+    url: absoluteUrl(toLocalePath(locale, `/products/${product.slug}`)),
+    additionalProperty: (["material", "width", "handle", "color", "weight", "coating"] as const)
+      .filter((key) => values[key])
+      .map((key) => ({ "@type": "PropertyValue", name: labels[key], value: values[key] })),
   };
 };

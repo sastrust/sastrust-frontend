@@ -1,6 +1,6 @@
 // File: src/app/sitemap.ts
 import type { MetadataRoute } from "next";
-import { getProducts } from "../lib/products";
+import { catalogEntries, entrySlug } from "../lib/catalog";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "../lib/i18n";
 import { getSiteUrl } from "../SEO/metadata";
 
@@ -14,7 +14,7 @@ const toLocalePath = (locale: Locale, routePath: string) => {
   return routePath === "/" ? `/${locale}` : `/${locale}${routePath}`;
 };
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticRoutes = ["/", "/about", "/products", "/contact"];
 
@@ -28,19 +28,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  const productEntries: MetadataRoute.Sitemap = (
-    await Promise.all(
-      SUPPORTED_LOCALES.map(async (locale) => {
-        const products = await getProducts(locale);
-        return products.products.map((product) => ({
-          url: `${baseUrl}${toLocalePath(locale, `/products/${product.slug}`)}`,
-          lastModified: now,
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-        }));
-      })
-    )
-  ).flat();
+  const productEntries: MetadataRoute.Sitemap = SUPPORTED_LOCALES.flatMap((locale) =>
+    catalogEntries.map((entry) => ({
+      url: `${baseUrl}${toLocalePath(locale, `/products/${entrySlug(entry)}`)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    }))
+  );
 
   return [...staticEntries, ...productEntries];
 }

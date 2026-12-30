@@ -6,17 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "../../lib/i18n";
 
-type ProductSlugMap = {
-  trToEn: Record<string, string>;
-  enToTr: Record<string, string>;
-};
-
 export default function LanguageSwitcher({
   ariaLabel,
-  productSlugMap,
 }: {
   ariaLabel: string;
-  productSlugMap?: ProductSlugMap;
 }) {
   const pathname = usePathname() || "/tr";
   const parts = pathname.split("/");
@@ -26,39 +19,12 @@ export default function LanguageSwitcher({
     : DEFAULT_LOCALE;
 
   const makeHref = (locale: Locale) => {
-    const basePathRaw =
-      current === DEFAULT_LOCALE
-        ? pathname
-        : pathname.replace(`/${current}`, "") || "/";
-
-    const routeParts = basePathRaw.split("/").filter(Boolean);
-    const isProductDetailRoute =
-      routeParts.length >= 2 &&
-      routeParts[0] === "products" &&
-      typeof routeParts[1] === "string";
-
-    if (isProductDetailRoute && productSlugMap) {
-      const currentSlug = routeParts[1];
-      let targetSlug: string | undefined = currentSlug;
-
-      if (current === "tr" && locale === "en") {
-        targetSlug = productSlugMap.trToEn[currentSlug];
-      } else if (current === "en" && locale === "tr") {
-        targetSlug = productSlugMap.enToTr[currentSlug];
-      }
-
-      if (targetSlug) {
-        routeParts[1] = targetSlug;
-      } else if (locale !== current) {
-        // If translation is missing, go to target locale products list instead of 404.
-        routeParts.splice(1);
-      }
-    }
-
-    const basePath = routeParts.length > 0 ? `/${routeParts.join("/")}` : "/";
+    // page addresses, product ones included, are the same in both languages
+    const basePath =
+      current === DEFAULT_LOCALE ? pathname : pathname.replace(`/${current}`, "") || "/";
 
     if (locale === DEFAULT_LOCALE) {
-      return basePath === "" ? "/" : basePath;
+      return basePath;
     }
 
     return `/${locale}${basePath === "/" ? "" : basePath}`;

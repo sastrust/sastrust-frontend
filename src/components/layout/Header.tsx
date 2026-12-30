@@ -4,15 +4,15 @@ import Link from "next/link";
 import NavMenu from "./NavMenu";
 import SearchBar from "./SearchBar";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { DEFAULT_LOCALE } from "../../lib/i18n";
-import { getProducts } from "../../lib/products";
+import { DEFAULT_LOCALE, type Locale } from "../../lib/i18n";
+import { catalogEntries, describeEntry, entrySlug } from "../../lib/catalog";
 import type { SearchItem } from "../../lib/search";
 
-export default async function Header({
+export default function Header({
   locale,
   nav,
 }: {
-  locale: string;
+  locale: Locale;
   nav: {
     home: string;
     about: string;
@@ -29,44 +29,6 @@ export default async function Header({
   };
 }) {
   const base = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
-  const [products, trProducts, enProducts] = await Promise.all([
-    getProducts(locale),
-    getProducts("tr"),
-    getProducts("en"),
-  ]);
-
-  const trById = new Map(
-    trProducts.products
-      .filter(
-        (product: { productKey: string; slug: string }) =>
-          product.productKey && product.slug
-      )
-      .map((product: { productKey: string; slug: string }) => [product.productKey, product.slug])
-  );
-
-  const enById = new Map(
-    enProducts.products
-      .filter(
-        (product: { productKey: string; slug: string }) =>
-          product.productKey && product.slug
-      )
-      .map((product: { productKey: string; slug: string }) => [product.productKey, product.slug])
-  );
-
-  const trToEn = Object.fromEntries(
-    [...trById.entries()]
-      .map(([id, trSlug]) => [trSlug, enById.get(id)])
-      .filter((entry): entry is [string, string] => Boolean(entry[1]))
-  );
-
-  const enToTr = Object.fromEntries(
-    [...enById.entries()]
-      .map(([id, enSlug]) => [enSlug, trById.get(id)])
-      .filter((entry): entry is [string, string] => Boolean(entry[1]))
-  );
-
-  const productSlugMap = { trToEn, enToTr };
-
   const pageItems: SearchItem[] = [
     {
       id: "page-home",
@@ -106,22 +68,13 @@ export default async function Header({
     },
   ];
 
-  const productItems: SearchItem[] = products.products.map(
-    (product: {
-      productKey: string;
-      slug: string;
-      title: string;
-      subtitle: string;
-    }) => ({
-      id: product.productKey
-        ? `product-${product.productKey}`
-        : `product-${product.slug}`,
-      label: product.title,
-      description: product.subtitle,
-      href: base ? `${base}/products/${product.slug}` : `/products/${product.slug}`,
-      keywords: locale === "tr" ? "gömlek yaka manşet tela" : "shirt collar cuff interlining",
-    })
-  );
+  const productItems: SearchItem[] = catalogEntries.map((entry) => ({
+    id: `product-${entrySlug(entry)}`,
+    label: entry.product?.name ?? entry.category.name,
+    description: describeEntry(entry, locale),
+    href: `${base}/products/${entrySlug(entry)}`,
+    keywords: locale === "tr" ? "gömlek yaka manşet tela" : "shirt collar cuff interlining",
+  }));
 
   const searchItems = [...pageItems, ...productItems];
   const searchNoResultsText =
@@ -157,7 +110,6 @@ export default async function Header({
             searchItems={searchItems}
             searchNoResultsText={searchNoResultsText}
             languageSelectorAriaLabel={nav.languageSelectorAriaLabel}
-            productSlugMap={productSlugMap}
             labels={nav}
           />
           <div className="header-actions header-actions-desktop">
@@ -169,10 +121,7 @@ export default async function Header({
               noResultsText={searchNoResultsText}
               variant="icon"
             />
-            <LanguageSwitcher
-              ariaLabel={nav.languageSelectorAriaLabel}
-              productSlugMap={productSlugMap}
-            />
+            <LanguageSwitcher ariaLabel={nav.languageSelectorAriaLabel} />
           </div>
         </div>
       </div>

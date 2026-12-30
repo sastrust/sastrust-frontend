@@ -9,11 +9,6 @@ import type { SearchItem } from "../../lib/search";
 import SearchBar from "./SearchBar";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-type ProductSlugMap = {
-  trToEn: Record<string, string>;
-  enToTr: Record<string, string>;
-};
-
 export default function NavMenu({
   locale,
   ariaLabel,
@@ -24,7 +19,6 @@ export default function NavMenu({
   searchItems,
   searchNoResultsText,
   languageSelectorAriaLabel,
-  productSlugMap,
   labels,
 }: {
   locale: string;
@@ -36,7 +30,6 @@ export default function NavMenu({
   searchItems: SearchItem[];
   searchNoResultsText: string;
   languageSelectorAriaLabel: string;
-  productSlugMap: ProductSlugMap;
   labels: NavLabels;
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,10 +70,7 @@ export default function NavMenu({
               noResultsText={searchNoResultsText}
               onNavigate={() => setIsOpen(false)}
             />
-            <LanguageSwitcher
-              ariaLabel={languageSelectorAriaLabel}
-              productSlugMap={productSlugMap}
-            />
+            <LanguageSwitcher ariaLabel={languageSelectorAriaLabel} />
           </div>
           <ul className="nav-mobile-list">
             {items.map((item) => (

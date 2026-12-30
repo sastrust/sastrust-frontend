@@ -1,7 +1,5 @@
-// File: src/app/(default)/products/page.tsx
 import type { Metadata } from "next";
-import ProductGridSection from "../../../components/sections/ProductGridSection";
-import { getProducts } from "../../../lib/products";
+import { CatalogIndex } from "../../../components/sections/CatalogSections";
 import { buildPageMetadata } from "../../../SEO/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -10,13 +8,6 @@ export const metadata: Metadata = buildPageMetadata({
   routePath: "/products",
 });
 
-export default async function ProductsPage() {
-  const products = await getProducts("tr");
-
-  return (
-    <>
-      {/* Component: ProductGridSection - /Users/omerozen/Documents/New project/atalay/src/components/sections/ProductGridSection.tsx */}
-      <ProductGridSection locale="tr" {...products} />
-    </>
-  );
+export default function ProductsPage() {
+  return <CatalogIndex locale="tr" />;
 }

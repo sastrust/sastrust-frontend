@@ -1,0 +1,748 @@
+{
+  "labels": {
+    "tr": {
+      "home": "Ana Sayfa",
+      "products": "Ürünler",
+      "menu": "Ürün kategorileri",
+      "breadcrumb": "Sayfa yolu",
+      "material": "Malzeme",
+      "width": "Genişlik",
+      "handle": "Tuşe",
+      "color": "Renk",
+      "weight": "Ağırlık",
+      "coating": "İlaç",
+      "application": "Uygulama şartları",
+      "pressure": "Pres",
+      "temperature": "Sıcaklık",
+      "time": "Zaman",
+      "features": {
+        "cotton": "%100\nPamuk",
+        "recyclable": "Geri\nDönüştürülebilir",
+        "easy-application": "Kolay\nUygulama",
+        "adhesion": "Mükemmel\nYapışma",
+        "durable": "Uzun Süre\nDayanım",
+        "compatible": "Ürünle\nTam Uyum"
+      }
+    },
+    "en": {
+      "home": "Home",
+      "products": "Products",
+      "menu": "Product categories",
+      "breadcrumb": "Breadcrumb",
+      "material": "Material",
+      "width": "Width",
+      "handle": "Handle",
+      "color": "Color",
+      "weight": "Weight",
+      "coating": "Coating",
+      "application": "Application parameters",
+      "pressure": "Pressure",
+      "temperature": "Temperature",
+      "time": "Time",
+      "features": {
+        "cotton": "100%\nCotton",
+        "recyclable": "Recyclable",
+        "easy-application": "Easy\nApplication",
+        "adhesion": "Perfect\nAdhesion",
+        "durable": "Long-Lasting",
+        "compatible": "Full\nCompatibility"
+      }
+    }
+  },
+  "uses": {
+    "classic-collar": "Classic Collar",
+    "casual-collar": "Casual Collar",
+    "cuff": "Cuff",
+    "placket": "Shirt Placket",
+    "waistband": "Trouser Waistband",
+    "cap": "Cap",
+    "polo-collar": "Polo Collar"
+  },
+  "terms": {
+    "%100 COTTON": {
+      "tr": "%100 Pamuk",
+      "en": "100% Cotton"
+    },
+    "HARD": {
+      "tr": "Sert",
+      "en": "Hard"
+    },
+    "SOFT": {
+      "tr": "Yumuşak",
+      "en": "Soft"
+    },
+    "BRUSHED": {
+      "tr": "Şardonlu",
+      "en": "Brushed"
+    },
+    "WHITE": {
+      "tr": "Beyaz",
+      "en": "White"
+    },
+    "BLACK": {
+      "tr": "Siyah",
+      "en": "Black"
+    },
+    "DULL WHITE": {
+      "tr": "Mat Beyaz",
+      "en": "Dull White"
+    },
+    "ANTHRACITE": {
+      "tr": "Antrasit",
+      "en": "Anthracite"
+    },
+    "NON-COATED": {
+      "tr": "İlaçsız",
+      "en": "Non-coated"
+    },
+    "Cylinder Pressing": {
+      "tr": "Silindirli Pres",
+      "en": "Cylinder Press"
+    },
+    "Cylinder Pressing and Ironing": {
+      "tr": "Silindirli Pres ve Ütü",
+      "en": "Cylinder Press and Ironing"
+    }
+  },
+  "groups": [
+    {
+      "slug": "top-fuse",
+      "name": "Top Fuse",
+      "categories": [
+        {
+          "slug": "heavy",
+          "name": "Heavy",
+          "weightRange": "200 gsm ↑",
+          "color": "#f6dc4b",
+          "photo": "heavy-white-cotton",
+          "products": [
+            {
+              "slug": "fuse-225x",
+              "name": "FUSE 225X",
+              "uses": [
+                "classic-collar",
+                "cuff",
+                "cap"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "225 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-225bmx",
+              "name": "FUSE 225BMX",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "225 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-205y",
+              "name": "FUSE 205Y",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "205 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-205x",
+              "name": "FUSE 205X",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "205 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-205bmx",
+              "name": "FUSE 205BMX",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "205 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            }
+          ]
+        },
+        {
+          "slug": "medium",
+          "name": "Medium",
+          "weightRange": "127–171 gsm",
+          "color": "#414893",
+          "photo": "medium-cream",
+          "products": [
+            {
+              "slug": "fuse-171y",
+              "name": "FUSE 171Y",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "170 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-171b",
+              "name": "FUSE 171B",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "170 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-170x",
+              "name": "FUSE 170X",
+              "uses": [
+                "classic-collar",
+                "cuff",
+                "cap"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "170 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-150bmx",
+              "name": "FUSE 150BMX",
+              "uses": [
+                "classic-collar",
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "150 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "160 - 170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-150x",
+              "name": "FUSE 150X",
+              "uses": [
+                "classic-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "150 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "160 - 170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-137x",
+              "name": "FUSE 137X",
+              "uses": [
+                "classic-collar",
+                "cuff",
+                "cap"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "137 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "160 - 170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-137bmx",
+              "name": "FUSE 137BMX",
+              "uses": [
+                "classic-collar",
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "137 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "160 - 170 C",
+              "time": "20 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-127x",
+              "name": "FUSE 127X",
+              "uses": [
+                "classic-collar",
+                "cuff",
+                "cap"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "127 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "160 - 170 C",
+              "time": "20 +/- 3 sec."
+            }
+          ]
+        },
+        {
+          "slug": "light",
+          "name": "Light",
+          "weightRange": "120 gsm ↓",
+          "color": "#6eb05e",
+          "photo": "light-grey-linen",
+          "products": [
+            {
+              "slug": "fuse-120y",
+              "name": "FUSE 120Y",
+              "uses": [
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "120 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-109b",
+              "name": "FUSE 109B",
+              "uses": [
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "109 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-101y",
+              "name": "FUSE 101Y",
+              "uses": [
+                "casual-collar",
+                "cuff",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "100 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-79y",
+              "name": "FUSE 79Y",
+              "uses": [
+                "casual-collar",
+                "cuff",
+                "placket",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "79 gr/m2+/-%5",
+              "coating": "HDPE",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-62-pa",
+              "name": "FUSE 62 PA",
+              "uses": [
+                "cuff",
+                "placket",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PA",
+              "process": "Cylinder Pressing and Ironing",
+              "pressure": "1 - 2 Bar",
+              "temperature": "120 - 140 C",
+              "time": "15 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-55-pa",
+              "name": "FUSE 55 PA",
+              "uses": [
+                "cuff",
+                "placket",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PA",
+              "process": "Cylinder Pressing and Ironing",
+              "pressure": "1 - 2 Bar",
+              "temperature": "120 - 140 C",
+              "time": "15 +/- 3 sec."
+            }
+          ]
+        },
+        {
+          "slug": "water-soluble",
+          "name": "Water-Soluble",
+          "weightRange": "",
+          "color": "#9522bb",
+          "photo": "water-soluble-satin",
+          "products": [
+            {
+              "slug": "fuse-79y-w",
+              "name": "FUSE 79Y W",
+              "uses": [
+                "casual-collar",
+                "cuff",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PVA",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-101y-w",
+              "name": "FUSE 101Y W",
+              "uses": [
+                "casual-collar",
+                "cuff",
+                "polo-collar"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PVA",
+              "process": "Cylinder Pressing",
+              "pressure": "2-2,5 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-137bmx-w",
+              "name": "FUSE 137BMX W",
+              "uses": [
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "BRUSHED",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PVA",
+              "process": "Cylinder Pressing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "150 - 160 C",
+              "time": "18 +/- 3 sec."
+            },
+            {
+              "slug": "fuse-171y-w",
+              "name": "FUSE 171Y W",
+              "uses": [
+                "casual-collar",
+                "cuff"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "SOFT",
+              "colors": [
+                "WHITE",
+                "BLACK",
+                "DULL WHITE",
+                "ANTHRACITE"
+              ],
+              "weight": "",
+              "coating": "PVA",
+              "process": "Cylinder Pressing",
+              "pressure": "3+ Bar",
+              "temperature": "170 C",
+              "time": "20 +/- 3 sec."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "interlining",
+      "name": "Interlining",
+      "categories": [
+        {
+          "slug": "trouser-waistband",
+          "name": "Trouser Waistband",
+          "weightRange": "",
+          "color": "#1c1c1c",
+          "photo": "trouser-waistband",
+          "products": [
+            {
+              "slug": "fuse-110x-nc",
+              "name": "FUSE 110X NC",
+              "uses": [
+                "waistband"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "DULL WHITE",
+                "BLACK"
+              ],
+              "weight": "110 gr/m2+/-%5",
+              "coating": "NON-COATED",
+              "process": "",
+              "pressure": "",
+              "temperature": "",
+              "time": ""
+            },
+            {
+              "slug": "fuse-125x-pa",
+              "name": "FUSE 125X PA",
+              "uses": [
+                "waistband"
+              ],
+              "material": "%100 COTTON",
+              "width": "110 CM",
+              "handle": "HARD",
+              "colors": [
+                "DULL WHITE",
+                "BLACK"
+              ],
+              "weight": "125 gr/m2+/-%5",
+              "coating": "PA",
+              "process": "Cylinder Pressing and Ironing",
+              "pressure": "2 - 3 Bar",
+              "temperature": "130 - 150 C",
+              "time": "18 +/- 3 sec."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
