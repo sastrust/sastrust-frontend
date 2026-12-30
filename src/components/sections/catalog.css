@@ -73,6 +73,7 @@
 .catalog-features span { display: block; margin-top: 10px; font-size: 12px; line-height: 1.25; letter-spacing: -0.01em; white-space: pre; /* line breaks as in the icon artwork */ }
 
 .catalog-badge { width: 76px; height: auto; margin: 0 0 24px auto; }
+.catalog-badge--end { display: none; }
 .catalog-panel { padding: 24px 26px 19px; border: 1px solid #171717; background: #fff; }
 .catalog-panel + .catalog-panel { margin-top: 24px; }
 /* One standard for the three boxes: every label bold, every value regular. */
@@ -112,6 +113,7 @@
   .catalog-main-use { margin-left: auto; margin-right: auto; }
   .catalog-other-uses { justify-content: center; }
   .catalog-badge { display: none; }
+  .catalog-badge--end { display: block; margin-bottom: 14px; }
 }
 
 @media (max-width: 599px) {
@@ -120,7 +122,7 @@
   .catalog-cards { grid-template-columns: minmax(0, 1fr); }
   .catalog-card p:empty { display: none; }
   .catalog-main-use { --use-scale: min(0.27px, 0.068vw); }
-  .catalog-other-uses { --use-scale: 0.105px; gap: 24px 28px; }
+  .catalog-other-uses { --use-scale: min(0.105px, 0.027vw); gap: 24px min(28px, 4.5vw); }
   .catalog-panel { padding: 20px 20px 15px; }
   .catalog-panel + .catalog-panel { margin-top: 16px; }
 }

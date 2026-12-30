@@ -173,7 +173,7 @@ export default function HeroSection({ slides }: { slides: { imageUrl: string; im
           );
         })}
       </div>
-      <div className="hero-slider__dots" aria-label={`${images.length} slides`}>
+      <div className={`hero-slider__dots${COPY_STYLE[activeIndex]?.includes("light") ? " hero-slider__dots--light" : ""}`} aria-label={`${images.length} slides`}>
         {images.map((image, index) => <button key={image.folder} type="button" aria-label={`${index + 1}. slide`} aria-current={index === activeIndex ? "true" : undefined} onClick={() => goTo(index + 1)} />)}
       </div>
     </section>

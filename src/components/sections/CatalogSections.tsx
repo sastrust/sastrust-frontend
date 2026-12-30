@@ -239,19 +239,6 @@ export function CatalogProduct({ locale, entry, product }: { locale: Locale; ent
             ) : null}
           </div>
 
-          <div className="catalog-features">
-            <h2 lang="en">Behind the seen</h2>
-            <ul>
-              {productFeatures(product, labels).map(([key, label]) => (
-                <li key={key}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 5 KB icon */}
-                  <img src={`${ASSETS}/features/${key}.webp`} alt="" height={191} />
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <div className="catalog-detail__right">
             {/* eslint-disable-next-line @next/next/no-img-element -- small SVG badge */}
             <img className="catalog-badge" src="/brand/sastrust-badge.svg" alt="Sastrust" width={253} height={145} />
@@ -270,7 +257,23 @@ export function CatalogProduct({ locale, entry, product }: { locale: Locale; ent
             </div>
           </div>
 
+          <div className="catalog-features">
+            <h2 lang="en">Behind the seen</h2>
+            <ul>
+              {productFeatures(product, labels).map(([key, label]) => (
+                <li key={key}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 5 KB icon */}
+                  <img src={`${ASSETS}/features/${key}.webp`} alt="" height={191} />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <p className="catalog-tagline" lang="en">
+            {/* phones and portrait tablets: the label stands here instead of at the top right */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- small SVG badge */}
+            <img className="catalog-badge catalog-badge--end" src="/brand/sastrust-badge.svg" alt="" width={253} height={145} />
             <span>Original Sastrust</span>
             <span>Interlining &amp; Top Fuse</span>
           </p>
