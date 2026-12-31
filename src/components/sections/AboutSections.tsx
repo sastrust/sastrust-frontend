@@ -8,11 +8,12 @@ import Link from "next/link";
 import type { SiteContent } from "../../lib/content";
 import { navHref } from "../../lib/navigation";
 
-// Ömer's icons, traced to SVG from his PNGs. Sizes balance the three shapes by eye: same line weight.
+// Ömer's icons (2026-12-31), traced to SVG from his PNGs. The sizes make the three shapes look equally
+// large, with the same 1.5px line weight. Same order as values.items in the content files.
 const VALUE_ICONS = [
-  { file: "experience", width: 54, height: 23 },
-  { file: "partnership", width: 43, height: 47 },
-  { file: "affordability", width: 27, height: 49 },
+  { file: "experience-hands", width: 74, height: 60 },
+  { file: "partnership-handshake", width: 90, height: 52 },
+  { file: "affordability-growth", width: 57, height: 58 },
 ];
 const STORY_IMAGES = ["story-experience", "story-knowledge"];
 
@@ -66,7 +67,7 @@ export default function AboutSections({ locale, hero, values, stories, partnersh
               return (
                 <li key={item.title}>
                   <span className="about-values__icon">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- 2-3 KB SVG */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 5-7 KB SVG */}
                     <img src={`/components/about/values/${icon.file}.svg`} alt="" width={icon.width} height={icon.height} />
                   </span>
                   <h3 lang="en">{item.title}</h3>

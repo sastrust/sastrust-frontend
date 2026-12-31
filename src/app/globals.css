@@ -3278,7 +3278,7 @@ body:has(.cookie-consent) .back-to-top {
 }
 .about-values__grid li { padding: 0 clamp(16px, 2.2vw, 32px); text-align: center; }
 .about-values__grid li + li { border-left: 1px solid #dcdcda; }
-.about-values__icon { display: flex; align-items: center; justify-content: center; height: 50px; }
+.about-values__icon { display: flex; align-items: center; justify-content: center; height: 60px; }
 .about-values__grid h3 {
   margin: 16px 0 12px;
   font-family: var(--font-wide, var(--font-headline));
